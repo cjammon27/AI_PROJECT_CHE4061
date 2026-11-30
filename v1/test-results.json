@@ -1,0 +1,20 @@
+[
+  {
+    "command": "node C:\\Users\\kiswilkp\\Downloads\\Meat-Process-Lab\\tests.cjs",
+    "exit_code": 0,
+    "stdout": "PASS separation default total balance\nPASS exact constant-input dynamics and immutable state\n",
+    "stderr": ""
+  },
+  {
+    "command": "node C:\\Users\\kiswilkp\\Downloads\\Meat-Process-Lab\\verification.cjs",
+    "exit_code": 0,
+    "stdout": "PASS 198 separation cases: component closure and nonnegativity\nPASS invalid composition and zero flow\nPASS PI convergence, disturbance continuity/rejection, saturation, anti-windup\nPASS embedded model equality and both script syntax checks\n",
+    "stderr": ""
+  },
+  {
+    "command": "uv --system-certs run --with playwright python C:\\Users\\kiswilkp\\Downloads\\Meat-Process-Lab\\browser_check.py",
+    "exit_code": 0,
+    "stdout": "{\"browser\": \"headless Edge\", \"checks\": [\"defaults\", \"invalid composition\", \"reset separation\", \"tab switching\", \"advance dynamics\", \"feed disturbance\", \"run/pause\", \"reset control state\", \"390px responsive overflow\", \"no JS errors\"], \"errors\": []}\n",
+    "stderr": ""
+  }
+]

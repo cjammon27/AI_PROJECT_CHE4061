@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict');
+const M=require('./model.js');
+const p={flow:1000,fat:65,protein:10,rf:95,rp:90,rw:95};
+const s=M.separate(p);
+assert.ok(Math.abs(s.streams.flat().reduce((a,b)=>a+b,0)-1000)<1e-9);
+assert.deepEqual(s.feed,[650,250,100]);
+console.log('PASS separation default total balance');
+assert.equal(typeof M.step,'function','dynamic solver must exist');
+let pD={q:1,v:10,cin:1000,sp:200,kp:0.002,ti:8,auto:false,manual:0.4};
+let state={t:0,c:500,u:0.4,i:0};
+let next=M.step(state,pD,0.1);
+let k=0.01+0.3*0.4,a=0.1+k,ss=100/a;
+assert.ok(Math.abs(next.c-(ss+(500-ss)*Math.exp(-a*0.1)))<1e-9);
+assert.equal(state.c,500);assert.equal(next.t,0.1);
+assert.ok(next.c>=0);console.log('PASS exact constant-input dynamics and immutable state');

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Meat Process Lab v2 | Integrated console</title><style>
+:root{--bg:#f3f1eb;--paper:#fffefa;--ink:#252d29;--muted:#626d66;--line:#d6d9cf;--green:#205944;--fat:#ad7c23;--water:#497f95;--protein:#966153}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px 'Segoe UI',sans-serif}header{background:#21392e;color:white;padding:19px 4%;display:flex;justify-content:space-between;gap:12px;align-items:center}.brand{font-weight:700;letter-spacing:.12em}.tag{font:12px Consolas,monospace;color:#c5d6c5;text-align:right}main{max-width:1580px;padding:18px 3.5% 28px;margin:auto}button,input,select{font:inherit}button{cursor:pointer;min-height:44px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);padding:9px 14px}button:hover{filter:brightness(.96)}button:disabled{opacity:.5;cursor:not-allowed}.primary{background:var(--green);color:white;border-color:var(--green)}:focus-visible{outline:3px solid var(--water);outline-offset:3px}nav{display:flex;gap:8px;border-bottom:1px solid var(--line);margin-bottom:18px}nav button{background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0}nav [aria-selected=true]{color:var(--green);border-color:var(--green);font-weight:700}h1{font:normal 32px Georgia,serif;letter-spacing:-.025em;margin:4px 0 8px}h2{font:normal 22px Georgia,serif;margin:0 0 12px}h3{font-size:14px;margin:0 0 10px}.eyebrow,.section-label{font:11px Consolas,monospace;letter-spacing:.08em;color:var(--green);text-transform:uppercase}.heading{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;margin-bottom:15px}.heading p{margin:0;color:var(--muted);max-width:780px;line-height:1.5}.time{white-space:nowrap;font:15px Consolas,monospace;margin-top:9px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.notice{font-size:12px;color:var(--muted);line-height:1.6}.warning{color:#8b421f;background:#f8eedb;border:1px solid #e3d4b3;padding:9px 12px;border-radius:4px}.workspace{display:grid;grid-template-columns:260px minmax(0,1fr);gap:18px;align-items:start}aside,.panel{background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:18px;min-width:0}aside{padding:17px}aside fieldset{border:0;padding:0;margin:0 0 20px}legend{font:normal 19px Georgia,serif;margin-bottom:12px}label.control{display:grid;grid-template-columns:minmax(0,1fr) 84px;align-items:center;gap:8px;font-size:12px;margin-bottom:10px}label.control span small{display:block;color:var(--muted);font-size:10px;margin-top:3px}input[type=number]{width:100%;min-height:44px;border:1px solid var(--line);border-radius:3px;background:var(--paper);color:var(--ink);padding:7px;font:13px Consolas,monospace}input:disabled{background:#eeeee7;color:#7b827c}.check{display:flex;align-items:center;gap:8px;margin-bottom:12px;min-height:32px;font-size:12px}input[type=checkbox]{width:18px;height:18px;accent-color:var(--green)}details{border-top:1px solid var(--line);padding:13px 0}summary{cursor:pointer;min-height:30px;font-weight:600;line-height:1.6}aside details{padding-bottom:0}aside details label:first-of-type{margin-top:10px}.stack{display:grid;gap:16px}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);background:var(--paper);border-radius:4px}.metric{padding:14px 17px;border-right:1px solid var(--line);font-size:12px;color:var(--muted)}.metric:last-child{border:0}.metric strong{font:600 27px Consolas,monospace;color:var(--ink);display:block;margin:6px 0 3px}.metric small{font-size:10px}.process{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:21px;margin-top:16px}.unit{position:relative;padding:13px 11px;border:1px solid var(--line);background:#f7f7f0;min-height:160px}.unit:not(:last-child):after{content:'→';position:absolute;left:100%;top:32px;width:21px;text-align:center;color:var(--green);font-size:20px}.unit .id{font:10px Consolas,monospace;color:var(--muted);margin-bottom:8px}.unit h3{font-size:13px}.readout{font:12px Consolas,monospace;line-height:1.6}.branch{margin-top:12px;padding-top:9px;border-top:1px solid var(--line);font-size:11px;line-height:1.5;color:var(--muted)}.loop{padding:10px 12px;margin-top:12px;background:#edf2ec;color:var(--green);font-size:12px;line-height:1.65;border:1px solid #cad8cc}.loop b{font-family:Consolas,monospace}.subline{display:flex;gap:20px;flex-wrap:wrap;padding-top:10px;font-size:11px;color:var(--muted)}.charts{display:grid;grid-template-columns:1fr 1fr;gap:16px}.chart{width:100%;display:block;height:auto}.legend{font-size:11px;color:var(--muted);line-height:1.7}.line{display:inline-block;width:16px;border-top:3px solid var(--green);margin-right:5px;vertical-align:middle}.gold{border-color:var(--fat)}.blue{border-color:var(--water)}.balance-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}.balance-grid div{font-size:11px;color:var(--muted)}.balance-grid strong{display:block;font:15px Consolas,monospace;color:var(--ink);margin-top:4px}.tablewrap{overflow:auto;max-width:100%}table{border-collapse:collapse;min-width:600px;width:100%;font-size:12px}th,td{padding:9px 7px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}th{font-weight:600;color:var(--muted)}.notes-body{max-width:1100px;line-height:1.7}.notes-body p{margin:8px 0 12px}.notes-body li{margin-bottom:8px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f2eb;padding:14px;font:12px/1.7 Consolas,monospace}a{color:var(--green)}footer{font-size:11px;color:var(--muted);line-height:1.7;margin-top:22px}.error{color:#9b301f}.status{margin:0 0 14px;font-size:12px;line-height:1.6;color:var(--muted)}[hidden]{display:none!important}@media(max-width:1150px){.process{gap:15px}.unit{padding:10px 8px}.unit:not(:last-child):after{width:15px}.charts{grid-template-columns:1fr}.workspace{grid-template-columns:235px minmax(0,1fr)}.metric{padding:12px 10px}.metric strong{font-size:24px}}@media(max-width:760px){header{padding:15px 5%}.brand{font-size:12px}.tag{font-size:10px}main{padding:14px 4%}.workspace{display:flex;flex-direction:column}.stack{order:0;width:100%}aside{order:1;width:100%}.heading{display:block}.time{margin-top:12px}h1{font-size:28px}.metrics{grid-template-columns:1fr 1fr}.metric{border-bottom:1px solid var(--line)}.metric:nth-child(2){border-right:0}.metric:nth-child(3){border-bottom:0}.process{grid-template-columns:1fr 1fr;gap:13px}.unit{min-height:155px}.unit:not(:last-child):after{display:none}.unit .id{font-size:10px}.balance-grid{grid-template-columns:1fr 1fr}nav{gap:0}nav button{font-size:12px;padding:8px 9px}.toolbar button{flex:1 1 125px;font-size:12px}.panel{padding:14px}.notice{font-size:11px}.readout{font-size:11px}.loop{font-size:11px}}
+.pfd-panel{margin-bottom:18px;padding:18px 14px}.pfd-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}.pfd-heading h2{font-size:21px;margin:7px 0 12px}.pfd-tools{display:flex;align-items:center;gap:6px;flex-shrink:0}.pfd-tools output{font:12px Consolas,monospace;width:40px;text-align:center}.pfd-tools button{min-width:44px;padding:6px 10px}.pfd-legend{display:flex;gap:9px 20px;flex-wrap:wrap;font-size:11px;color:var(--muted);padding:6px 0 14px}.pfd-legend span:before{content:'';display:inline-block;width:23px;margin-right:6px;border-top:3px solid var(--swatch);vertical-align:middle}.pfd-legend .signal-key:before{border-top-style:dashed;border-top-width:2px}.pfd-viewport{overflow:auto;max-height:760px;border:1px solid var(--line);background:#fffefa;overscroll-behavior:contain;touch-action:pan-x pan-y;scrollbar-gutter:stable;max-width:100%}#pfd{display:block;width:1280px;height:auto;max-width:none}.pfd-text{fill:var(--ink);font-family:'Segoe UI',sans-serif;font-size:13px}.pfd-tag{font:700 15px Consolas,monospace;letter-spacing:.02em}.pfd-live{font:13px Consolas,monospace;fill:#283e32}.pfd-small{font:11px 'Segoe UI',sans-serif;fill:#626d66}.pfd-stream-id{font:700 11px Consolas,monospace}.pfd-instrument-label{font:10px Consolas,monospace}.pfd-help{margin:10px 0 0}@media(max-width:760px){.pfd-heading{display:block}.pfd-heading h2{font-size:19px}.pfd-tools{margin-bottom:10px}.pfd-viewport{max-height:560px}.pfd-legend{gap:8px 15px}.pfd-panel{padding:13px 10px}}
+</style></head><body><header><div class="brand">MEAT / PROCESS LAB <span style="font-weight:400;opacity:.65">v2</span></div><div class="tag">4061 SEPARATIONS<br>4071 DYNAMICS & CONTROL</div></header><main>
+<nav aria-label="Workspace"><button id="tab-console" aria-pressed="true" aria-selected="true">01 + 02 / Operating console</button><button id="tab-notes" aria-pressed="false" aria-selected="false">Model & course notes</button></nav>
+<section id="console"><div class="heading"><div><div class="eyebrow">Integrated process · assumed teaching parameters</div><h1>Heat. Separate. Recover. Reuse.</h1><p>One material-connected experiment: steam changes temperature and mass; separation feeds DAF; returned water carries residual fat and protein back upstream.</p></div><div class="time"><span id="clock">0.0</span> min · <span id="run-state">PAUSED</span></div></div>
+<div class="toolbar"><button id="run" class="primary">Run simulation</button><button id="step">Step 0.1 min</button><button id="advance">Advance 10 min</button><button id="disturb">Feed +25%</button><button id="reset">Reset experiment</button><button id="export">Export CSV</button></div><p id="status" class="status" role="status" aria-live="polite">Initializing…</p>
+<section class="panel pfd-panel" id="pfd-panel" aria-labelledby="pfd-heading">
+<div class="pfd-heading"><div><div class="section-label">PFD-001 · Integrated material & temperature-control boundary</div><h2 id="pfd-heading">Steam conditioning → product separation → water recovery</h2></div><div class="pfd-tools"><button id="pfd-zoom-out" aria-label="Zoom process flow diagram out">−</button><output id="pfd-scale">100%</output><button id="pfd-zoom-in" aria-label="Zoom process flow diagram in">+</button><button id="pfd-fit">Fit diagram</button></div></div>
+<div class="pfd-legend" aria-label="Stream color legend"><span style="--swatch:#344f43">Feed / heated process</span><span style="--swatch:#a65437">Steam / enthalpy</span><span style="--swatch:#ad7c23">Fat-rich</span><span style="--swatch:#966153">Protein-rich</span><span style="--swatch:#497f95">Aqueous / purge</span><span style="--swatch:#287263">Process reuse</span><span class="signal-key" style="--swatch:#6c716a">Instrument signal</span></div>
+<div class="pfd-viewport" id="pfd-viewport" tabindex="0" aria-label="Pan the process flow diagram horizontally or vertically; zoom controls are above">
+<svg id="pfd" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 690" width="1280" height="690" role="img" aria-labelledby="pfd-title pfd-desc">
+<title id="pfd-title">Live engineering process flow diagram, PFD-001</title><desc id="pfd-desc">Prepared feed, freshwater, returned water and valve-controlled steam enter H-101. Temperature measurement TT-101 feeds TIC-101, which controls TCV-101. S-101 removes protein-rich solids, S-102 recovers fat. Wastewater enters DAF-201; fat and coagulated protein leave as skim. Clarified water splits to purge and TK-301. Stored reuse returns to H-101; excess tank drainage bleeds to purge. All numbered stream rates are live. No DAF internal air-saturation recycle is modeled.</desc>
+<defs>
+ <marker id="pfd-process" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#344f43"/></marker>
+ <marker id="pfd-steam" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#a65437"/></marker>
+ <marker id="pfd-arrow-fat" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#ad7c23"/></marker>
+ <marker id="pfd-arrow-protein" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#966153"/></marker>
+ <marker id="pfd-water" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#497f95"/></marker>
+ <marker id="pfd-arrow-reuse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#287263"/></marker>
+ <marker id="pfd-signal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#6c716a"/></marker>
+</defs>
+<!-- Material lines are routed separately from dashed instrumentation. -->
+<g fill="none" stroke-width="2.6" stroke-linejoin="round">
+ <path class="pfd-pipe" stroke="#344f43" marker-end="url(#pfd-process)" d="M22 285H180"/>
+ <path stroke="#a65437" marker-end="url(#pfd-steam)" d="M240 88V241"/>
+ <path stroke="#497f95" marker-end="url(#pfd-water)" d="M22 400H140V285H178"/>
+ <path stroke="#344f43" marker-end="url(#pfd-process)" d="M290 285H410"/>
+ <path stroke="#344f43" marker-end="url(#pfd-process)" d="M500 285H620"/>
+ <path stroke="#497f95" marker-end="url(#pfd-water)" d="M710 285H840"/>
+ <path stroke="#966153" marker-end="url(#pfd-arrow-protein)" d="M455 350V455H550"/>
+ <path stroke="#ad7c23" marker-end="url(#pfd-arrow-fat)" d="M665 255V205H785"/>
+ <path stroke="#ad7c23" marker-end="url(#pfd-arrow-fat)" d="M935 250V205H1045"/>
+ <path stroke="#497f95" marker-end="url(#pfd-water)" d="M1050 285H1180V475"/>
+ <path stroke="#497f95" marker-end="url(#pfd-water)" d="M1180 390H1255"/>
+ <path stroke="#497f95" marker-end="url(#pfd-water)" d="M1180 540H1255"/>
+ <path stroke="#287263" marker-end="url(#pfd-arrow-reuse)" d="M1125 580V625H105V285H177"/>
+ <path stroke="#287263" marker-end="url(#pfd-arrow-reuse)" d="M800 625H630"/>
+</g>
+<!-- Equipment symbols represent only the actual modeled inventories/splits. -->
+<g class="equipment">
+ <path d="M180 255Q180 240 235 240Q290 240 290 255V330Q290 345 235 345Q180 345 180 330Z" fill="#eef1e8" stroke="#344f43" stroke-width="2"/>
+ <path d="M180 255Q235 270 290 255M195 312L208 304 222 315 237 304 251 315 270 305" fill="none" stroke="#84998b" stroke-width="1.5"/>
+ <path d="M240 241V278L225 292M240 278L255 292" fill="none" stroke="#a65437" stroke-width="2.5"/>
+ <path d="M410 255H500V322L455 350 410 322Z" fill="#f3ece7" stroke="#806256" stroke-width="2"/>
+ <path d="M424 273H486M430 308L455 328 480 308" fill="none" stroke="#ac9183" stroke-width="1.5"/>
+ <path d="M620 255H710V322L665 350 620 322Z" fill="#f6f0de" stroke="#8c753e" stroke-width="2"/>
+ <path d="M634 276H697M634 305H697M665 305V334" fill="none" stroke="#bea66f" stroke-width="1.5"/>
+ <rect x="840" y="250" width="210" height="90" rx="3" fill="#edf3f2" stroke="#497f95" stroke-width="2"/>
+ <path d="M850 268H1040" stroke="#ad7c23" stroke-width="5"/><path d="M849 313H1040" stroke="#9bb5be" stroke-width="1.5"/>
+ <g fill="#fffefa" stroke="#86a8b4" stroke-width="1"><circle cx="867" cy="299" r="4"/><circle cx="886" cy="285" r="3"/><circle cx="907" cy="304" r="4"/><circle cx="933" cy="290" r="3"/><circle cx="959" cy="303" r="4"/><circle cx="987" cy="286" r="3"/><circle cx="1021" cy="299" r="4"/></g>
+ <path d="M1070 487Q1070 475 1125 475Q1180 475 1180 487V568Q1180 580 1125 580Q1070 580 1070 568Z" fill="#edf3ee" stroke="#287263" stroke-width="2"/>
+ <path d="M1070 487Q1125 500 1180 487M1076 516H1174" fill="none" stroke="#7ca798" stroke-width="1.5"/>
+</g>
+<!-- A drawn control valve, not a decorative icon. Vertical flow / horizontal actuator. -->
+<g stroke="#a65437" stroke-width="2" fill="#fffefa"><path d="M228 150H252L240 165Z M228 180H252L240 165Z"/><path d="M240 165H265V151"/><path d="M254 151A11 11 0 0 1 276 151Z"/></g>
+<g class="pfd-junctions"><circle cx="105" cy="285" r="4" fill="#287263"/><circle cx="140" cy="285" r="4" fill="#497f95"/><circle cx="1180" cy="390" r="4" fill="#497f95"/></g>
+<!-- TT / TIC steam feedback and DAF suspended-load controller signals. -->
+<g fill="none" stroke="#6c716a" stroke-width="1.7" stroke-dasharray="6 5">
+ <path class="signal" marker-end="url(#pfd-signal)" d="M290 272L319 228"/>
+ <path class="signal" marker-end="url(#pfd-signal)" d="M340 193V102H369"/>
+ <path class="signal" marker-end="url(#pfd-signal)" d="M400 132V165H277"/>
+ <path class="signal" marker-end="url(#pfd-signal)" d="M1080 285V438H858V456"/>
+ <path class="signal" marker-end="url(#pfd-signal)" d="M830 480H803V365H872V340"/>
+</g>
+<g class="pfd-instrument" fill="#fffefa" stroke="#6c716a" stroke-width="1.5"><circle cx="340" cy="215" r="22"/><circle cx="400" cy="102" r="30"/><circle cx="858" cy="480" r="25"/></g>
+<g class="pfd-text">
+ <text x="340" y="211" text-anchor="middle" class="pfd-instrument-label">TT</text><text x="340" y="224" text-anchor="middle" class="pfd-instrument-label">101</text>
+ <text x="400" y="99" text-anchor="middle" class="pfd-instrument-label">TIC</text><text x="400" y="113" text-anchor="middle" class="pfd-instrument-label">101</text>
+ <text x="440" y="98">TIC-101 / temperature</text><text id="pfd-tic" x="440" y="119" class="pfd-live">SP 72 °C · PI</text>
+ <text x="282" y="150" class="pfd-small">TCV-101</text><text id="pfd-valve" x="282" y="179" class="pfd-live">35.0% open</text>
+ <text x="858" y="477" text-anchor="middle" class="pfd-instrument-label">AIC</text><text x="858" y="490" text-anchor="middle" class="pfd-instrument-label">201</text>
+ <text x="815" y="525">AIC-201 / air effectiveness</text><text id="pfd-air" x="815" y="546" class="pfd-live">50% · PI</text>
+ <text x="815" y="565" class="pfd-small">Dashed signal; gas mass not modeled.</text>
+ <text x="235" y="369" text-anchor="middle" class="pfd-tag">H-101</text><text x="235" y="389" text-anchor="middle">Injector / conditioning</text><text id="pfd-heater" x="235" y="414" text-anchor="middle" class="pfd-live">55.0 °C · 100.0 kg</text>
+ <text id="pfd-temperature" x="235" y="328" text-anchor="middle" class="pfd-live">55.0 °C</text>
+ <text x="455" y="375" text-anchor="middle" class="pfd-tag">S-101</text><text x="455" y="395" text-anchor="middle">Protein / solids split</text>
+ <text x="665" y="375" text-anchor="middle" class="pfd-tag">S-102</text><text x="665" y="395" text-anchor="middle">Fat / aqueous split</text>
+ <text x="945" y="370" text-anchor="middle" class="pfd-tag">DAF-201</text><text x="945" y="390" text-anchor="middle">Fat + coagulated-protein flotation</text><text id="pfd-daf" x="945" y="414" text-anchor="middle" class="pfd-live">70,000 mg/kg suspended</text>
+ <text x="1125" y="605" text-anchor="middle" class="pfd-tag">TK-301 / reuse buffer</text><text id="pfd-tank" x="1125" y="551" text-anchor="middle" class="pfd-live">30.0 kg</text><text x="1125" y="569" text-anchor="middle" class="pfd-small">Assumed 25 °C return</text>
+ <g data-stream="S01"><text x="22" y="221" class="pfd-stream-id">S01 / PREPARED FEED</text><text id="pfd-feed" x="22" y="243" class="pfd-live"></text><text id="pfd-feed-composition" x="22" y="263" class="pfd-small"></text></g>
+ <g data-stream="S02"><text x="180" y="38" class="pfd-stream-id" fill="#a65437">S02 / STEAM</text><text id="pfd-steam-rate" x="180" y="60" class="pfd-live"></text><text id="pfd-steam-energy" x="180" y="79" class="pfd-small"></text></g>
+ <g data-stream="S03"><text x="22" y="436" class="pfd-stream-id" fill="#497f95">S03 / FRESH MAKEUP</text><text id="pfd-makeup" x="22" y="457" class="pfd-live"></text></g>
+ <g data-stream="S04"><text x="295" y="255" class="pfd-stream-id">S04 / HOT</text><text id="pfd-hot" x="300" y="276" class="pfd-live"></text></g>
+ <g data-stream="S05"><text x="420" y="483" class="pfd-stream-id" fill="#966153">S05 / PROTEIN-RICH SOLIDS</text><text id="pfd-protein" x="420" y="504" class="pfd-live"></text><text id="pfd-protein-comp" x="420" y="524" class="pfd-small"></text></g>
+ <g data-stream="S06"><text x="620" y="142" class="pfd-stream-id" fill="#ad7c23">S06 / FAT-RICH PRODUCT</text><text id="pfd-fat" x="620" y="164" class="pfd-live"></text><text id="pfd-fat-comp" x="620" y="184" class="pfd-small"></text></g>
+ <g data-stream="S07"><text x="718" y="235" class="pfd-stream-id" fill="#497f95">S07 / WASTEWATER</text><text id="pfd-wastewater" x="725" y="257" class="pfd-live"></text></g>
+ <g data-stream="S08"><text x="900" y="142" class="pfd-stream-id" fill="#ad7c23">S08 / DAF SKIM</text><text id="pfd-skim" x="900" y="164" class="pfd-live"></text><text id="pfd-skim-comp" x="900" y="184" class="pfd-small"></text></g>
+ <g data-stream="S09"><text x="1075" y="236" class="pfd-stream-id" fill="#497f95">S09 / CLARIFIED</text><text id="pfd-clarified" x="1075" y="259" class="pfd-live"></text><text id="pfd-soluble" x="1087" y="325" class="pfd-small"></text></g>
+ <g data-stream="S10"><text x="1253" y="417" text-anchor="end" class="pfd-stream-id" fill="#497f95">S10 / PURGE</text><text id="pfd-purge" x="1253" y="439" text-anchor="end" class="pfd-live"></text></g>
+ <g data-stream="S11"><text x="1057" y="465" text-anchor="end" class="pfd-stream-id" fill="#497f95">S11 / TO REUSE</text><text id="pfd-recycle-in" x="1057" y="486" text-anchor="end" class="pfd-live"></text></g>
+ <g data-stream="S12"><text x="300" y="577" class="pfd-stream-id" fill="#287263">S12 / PROCESS-WATER RECYCLE → H-101</text><text id="pfd-reuse" x="300" y="599" class="pfd-live"></text><text id="pfd-reuse-comp" x="300" y="618" class="pfd-small"></text></g>
+ <g data-stream="S13"><text x="1253" y="512" text-anchor="end" class="pfd-stream-id" fill="#497f95">S13 / BLEED</text><text id="pfd-bleed" x="1253" y="532" text-anchor="end" class="pfd-live"></text></g>
+ <g data-stream="S14"><text x="515" y="257" class="pfd-stream-id">S14 / LIQUID</text><text id="pfd-liquid" x="515" y="277" class="pfd-live"></text></g>
+ <text x="22" y="665" class="pfd-small">All material rates kg/min · compositions mass % · temperature °C · no DAF internal pressurized air-saturation recycle resolved.</text>
+ <text x="22" y="683" class="pfd-small">Steam fully condenses in H-101. Return cooling to 25 °C is assumed outside the energy boundary; no cooler is modeled. Symbols are conceptual, not equipment sizing.</text>
+</g></svg></div>
+<p class="notice pfd-help">Follow stream IDs S01–S14; arrows show actual modeled direction. On narrow screens, pan inside the diagram or use zoom/Fit. Temperature feedback is dashed; process-water reuse is the lower green loop, not an internal DAF air-saturation recycle.</p>
+<div class="loop" id="return-info"></div><div class="subline"><span id="thermal-info"></span><span id="transform-info"></span></div>
+</section>
+
+<div class="workspace"><aside aria-label="Process inputs"><fieldset><legend>Feed & reuse</legend><div id="feed-inputs"></div></fieldset><fieldset><legend>Steam / TIC-101</legend><label class="check"><input id="autoT" type="checkbox" checked>Temperature PI control</label><div id="thermal-inputs"></div></fieldset><fieldset><legend>DAF / AIC-201</legend><label class="check"><input id="autoAir" type="checkbox" checked>Suspended-load PI control</label><div id="air-inputs"></div></fieldset><details><summary>Controller tuning</summary><div id="tuning-inputs"></div></details><p class="notice">Rates: kg/min. Time: minutes. Fractions: 0–1. Changing inputs preserves inventories and controller state. The initial condition is an assumed warm start, not steady state.</p></aside>
+<div class="stack"><div class="metrics"><div class="metric">Heater temperature<strong id="temperature">—</strong><small>°C · setpoint <span id="sp-readout">72</span> °C</small></div><div class="metric">Condensing steam<strong id="steam">—</strong><small>kg/min · valve <span id="steam-valve">—</span>%</small></div><div class="metric">Freshwater makeup<strong id="freshwater">—</strong><small>kg/min · reuse <span id="reuse">—</span></small></div><div class="metric">DAF suspended load<strong id="load">—</strong><small>mg/kg · air <span id="air-valve">—</span>%</small></div></div>
+
+<div class="charts"><div class="panel"><h3>Temperature response / steam valve</h3><svg id="thermal-chart" class="chart" viewBox="0 0 510 245" role="img" aria-label="Temperature, temperature setpoint and steam valve versus time"></svg><div class="legend"><i class="line"></i>Temperature °C · <i class="line gold"></i>Setpoint °C · <i class="line blue"></i>Valve %</div></div><div class="panel"><h3>DAF response / suspended load</h3><svg id="daf-chart" class="chart" viewBox="0 0 510 245" role="img" aria-label="DAF suspended concentration and setpoint versus time"></svg><div class="legend"><i class="line"></i>Suspended load · <i class="line gold"></i>Setpoint · mg/kg<br>Soluble protein is tracked separately, not treated as floatable.</div></div></div>
+<div class="panel"><div class="section-label">Conservation & numerical health</div><div class="balance-grid"><div>External in / kg min⁻¹<strong id="mass-in">—</strong></div><div>External out / kg min⁻¹<strong id="mass-out">—</strong></div><div>Accumulation / kg min⁻¹<strong id="mass-accum">—</strong></div><div>Total inventory / kg<strong id="holdup">—</strong></div></div><p class="notice">Transient balance: in − out = d(heater + DAF + reuse holdup)/dt. Products, skim, both purges, freshwater and condensed steam are included; internal recycle is not double-counted.</p><div class="balance-grid"><div>Integrated total residual / kg<strong id="mass-closure">—</strong></div><div>Water residual / kg<strong id="water-closure">—</strong></div><div>Fat residual / kg<strong id="fat-closure">—</strong></div><div>Protein residual / kg<strong id="protein-closure">—</strong></div></div><p id="solver" class="notice"></p></div>
+<div class="panel"><h3>Connected stream ledger</h3><div class="tablewrap" tabindex="0" aria-label="Scroll stream table horizontally"><table><thead><tr><th>Stream</th><th>Total kg/min</th><th>Water</th><th>Fat</th><th>Protein</th></tr></thead><tbody id="stream-rows"></tbody></table></div><p class="notice" id="dissolved-info"></p><p class="notice warning">Recovered water is not potable or food-contact validated. This hypothetical return loop is for balance/control teaching only, not permission to reuse process wastewater in food production.</p></div></div></div></section>
+<section id="notes" hidden><div class="eyebrow">Engineering basis & evidence</div><h1>One process. Two course lenses.</h1><div class="panel notes-body"><details open><summary>Boundary, states & component balances</summary><p>All numerical defaults, feed composition, kinetic rates, split fractions, controller gains and holdups are <b>explicit teaching assumptions</b>, not measured or fitted. The five mass classes are water W, unmelted fat Fₛ, melted/dispersed fat Fₗ, native/soluble protein Pₙ, and thermally denatured/coagulated protein P꜀. Denaturation and coagulation are lumped into one assumed effective conversion; real denaturation does not guarantee insolubility. The label Pₙ idealizes all unconverted protein as soluble; real tissue structure is not modeled. These are physical state transformations, not invented chemical reactions. No atoms or mass disappear during melting or coagulation.</p><pre>States: H[5] heater kg; E heater kJ; D[5] DAF kg; R[5] reuse tank kg;
+        uₜ, Iₜ steam actuator/integral; uₐ, Iₐ air actuator/integral;
+        cumulative external mass in[W,F,P], out[W,F,P] kg.
+Houtᵢ = Hᵢ/τH                 τH = 4 min
+Dclarᵢ = Dᵢ/τD                τD = 5 min
+Rdrainᵢ = Rᵢ/τR               τR = 3 min
+Reuseᵢ = Rdrainᵢ × min(1, water-demand / ΣRdrain)
+Fresh = max(0, water-demand − ΣReuse)
+Overflowᵢ = Rdrainᵢ − Reuseᵢ
+Rinᵢ = recycle-fraction × Dclarᵢ
+Purgeᵢ = (1 − recycle-fraction) × Dclarᵢ
+
+dHᵢ/dt = Feedᵢ + Reuseᵢ + δᵢW(Fresh + Steam) − Houtᵢ + Transformᵢ
+dDᵢ/dt = Wastewaterᵢ − Dclarᵢ − Skimᵢ
+dRᵢ/dt = Rinᵢ − Reuseᵢ − Overflowᵢ
+External in = Feed + Fresh + Steam
+External out = Fat product + Protein product + Skim + Purge + Overflow
+Residualᵢ = Mᵢ(t) − Mᵢ(0) − ∫inᵢ dt + ∫outᵢ dt
+Mᵢ includes all three compartment inventories; fat and protein classes aggregate.</pre><p>The steam flow is fully condensed and enters H as water mass. The loop includes variable mass holdups and a proportional drain, not a rigid constant-volume/level-controlled vessel. A demand cap prevents negative freshwater; excess reuse-tank drainage bleeds out rather than creating unbounded storage. “Freshwater savings” means displacement of the assumed <em>mixed mass</em> demand, not equivalent clean-water replacement: recycled contaminants displace some actual water. There is no biological treatment, disinfection or food-safety validation.</p></details>
+<details open><summary>Steam heating, fat melting & thermal protein coagulation</summary><pre>T = E / (cₚ ΣH), reference sensible energy = 0 at 0 °C
+Steam = 4uₜ kg/min; 0 ≤ uₜ ≤ 1
+E′ = cₚ[Feed × Tfeed + Fresh × 20 + ΣReuse × 25 − ΣHout × T]
+     + Steam × hsteam − UA(T − 20) − Lm × Melt
+Melt = 0.4 sigmoid((T − 45)/4) × H_Fₛ kg/min
+Coag = 0.25 sigmoid((T − 65)/4) × H_Pₙ kg/min
+sigmoid(x) = 1/(1 + exp(−x))
+Fₛ′ includes −Melt; Fₗ′ includes +Melt
+Pₙ′ includes −Coag; P꜀′ includes +Coag</pre><p><b>Assumed effective constants:</b> cₚ = 3.5 kJ/(kg K) for every stream/class; hsteam = <b>2676</b> kJ/kg on this 0 °C liquid reference; Lm = 60 kJ/kg fat melted; UA = 0.2 kJ/(min K). The nominal steam enthalpy is an assumed representative saturated-steam value, not a pressure-dependent steam-table calculation. With constant cₚ, all-outlet condensate sensible enthalpy is already in Hout × cₚT; latent heat must not be added a second time. Protein transition enthalpy is neglected. The fat phase representation and effective latent term are simplified and do not claim thermodynamic equilibrium. There is no freezing/re-solubilization model.</p><p>The DAF and recycle streams are idealized as cooled to 25 °C before return. Cooling duty and downstream energy inventories are outside the thermal boundary; only material balances close over the entire plant. Feed defaults to 20 °C. Pressure, evaporation, flashing and incomplete condensation are omitted. Temperatures outside 20–95 °C trigger an out-of-assumption warning; results there are not a feasible physical operating prediction. No process or food-safety certification is implied.</p></details>
+<details><summary>Separation and DAF removal assumptions</summary><pre>Protein productᵢ = Houtᵢ × aᵢ; a = [0.02, 0.02, 0.02, 0.03, 0.90]
+Fat productᵢ = (Houtᵢ − Protein productᵢ) × bᵢ
+b = [0.015, 0.05, 0.90, 0.01, 0.01]
+Wastewaterᵢ = Houtᵢ − Protein productᵢ − Fat productᵢ
+DAF skim rates, kg/min:
+Fₛ: (0.08 + 0.30uₐ)D_Fₛ
+Fₗ: (0.04 + 0.60uₐ)D_Fₗ
+P꜀: (0.03 + 0.40uₐ)D_P꜀
+Pₙ: 0 (native/soluble protein passes with clarified water)
+W: 0.10 × (skim fat + skim coagulated protein) × D_W/(D_W + 1 kg)
+Csuspended = 10⁶(D_Fₛ + D_Fₗ + D_P꜀) / ΣD [mg/kg]
+Csoluble = 10⁶ D_Pₙ / ΣD [mg/kg]</pre><p>Temperature affects product recovery through the melted-fat and coagulated-protein populations, not a fabricated chemical stoichiometry. Stage recoveries remain assumed component split fractions. DAF skims fat and coagulated/suspended protein by assumed first-order flotation; it does <b>not</b> remove all dissolved protein. The entrained-water formula goes to zero with water inventory to protect positivity. Concentrations are mass-based mg/kg, not mg/L; no hydraulic density inference is required.</p><p><b>Process-water recycle</b> is the adjustable clarified-water branch sent through TK-301 back to H-101. <b>DAF internal air-saturation recycle</b> is distinct: a real saturator loop dissolves pressurized air and returns bubbly water locally. It is not separately resolved here; uₐ is a normalized air-effectiveness surrogate. No saturator pressure, air solubility, gas mass, compressor power, chemical flocculant or internal hydraulic recycle sizing is calculated. The modeled material boundary tracks water, fat and protein only.</p></details>
+<details><summary>4071 · Control laws & true Crank–Nicolson integration</summary><pre>Temperature: eₜ = Tsp − T; rawₜ = 0.35 + Kpₜ eₜ + Iₜ
+DAF:         eₐ = Csuspended − Csp; rawₐ = 0.50 + Kpₐ eₐ + Iₐ
+command = clip(raw, 0, 1) in PI, manual fraction otherwise
+uₜ′ = (commandₜ − uₜ)/0.5 min; uₐ′ = (commandₐ − uₐ)/0.7 min
+PI integral: I′ = Kp e / Ti + (command − raw)/2 min
+Manual integral tracking: I′ = (manual − bias − Kp e − I)/0.5 min
+Defaults Kpₜ = .025 fraction/°C; Tiₜ = 4 min
+         Kpₐ = .00008 fraction/(mg/kg); Tiₐ = 5 min
+
+yⁿ⁺¹ − yⁿ − h/2 [f(yⁿ,p) + f(yⁿ⁺¹,p)] = 0
+Solve endpoint by repeated fixed-point iteration, not a single predictor/corrector.
+Scaled residual = maxᵢ |endpoint equation residualᵢ|/(1 + |yⁿ⁺¹ᵢ|)
+Accept only residual &lt; 10⁻¹¹, finite states and nonnegative physical inventories.
+Maximum step h = 0.1 min; reject/halve for nonconvergence or bound violation.
+Stop with error below h = 10⁻⁶ min; never silently clip inventory mass.</pre><p>All coupled inventories, energy, actuators, integrals and cumulative mass ledgers use the same implicit trapezoid step. There is no sequentially frozen recycle flow and no explicit Heun method relabeled as Crank–Nicolson. At most 100 fixed-point iterations are allowed per trial. PI back-calculation limits windup; manual mode tracks the integral to reduce switching transients, but instantaneous perfectly bumpless switching is not guaranteed. Small steps support positivity; CN's linear A-stability does <em>not</em> imply unconditional positivity, nonlinear solver convergence, or accuracy.</p><p>The console reports the worst accepted scaled residual, maximum iteration count, accepted substeps and rejected trials for the last advance. The method is second-order for smooth dynamics when solved tightly. Kinks at actuator limits, recycle demand switches and imposed disturbances can reduce observed order. Time-series setpoints are sampled with state history; changes are also recorded at their event time. No smoothing or invented measurement data are used. Default DAF loads are high-strength conceptual rendering wastewater, not recommended discharge limits. Saturation is reported; an arbitrary setpoint may be unreachable.</p></details>
+<details><summary>Source reading & provenance</summary><p>These primary sources support the method and general separation context, <b>not</b> the numerical teaching coefficients:</p><ol><li>Idaho National Laboratory / TMAP8, <a href="https://tmap8.inl.gov/source/timeintegrators/CrankNicolson.html" target="_blank" rel="noopener">CrankNicolson</a>: second-order implicit time integration. Also <a href="https://mooseframework.inl.gov/docs/doxygen/moose/classCrankNicolson.html" target="_blank" rel="noopener">MOOSE implementation documentation</a> for endpoint averaging.</li><li>U.S. EPA, <a href="https://www.epa.gov/sites/default/files/2019-12/documents/innovative-alternative-tech-manual-1980.pdf" target="_blank" rel="noopener">Innovative and Alternative Technology Assessment Manual (1980)</a>, dissolved-air-flotation discussion: air bubbles attach to suspended oil/particles, supporting fat-and-solids flotation rather than complete dissolved-protein removal.</li><li>FAO, <a href="https://www.fao.org/4/V9922E/V9922E04.htm" target="_blank" rel="noopener">Wastewater treatment in the fishery industry, Chapter 3: Primary Treatment</a>, §§3.3–3.4: oil/grease separation, flotation and bubble attachment. This is adjacent food-processing context, not a meat-plant calibration or authorization of water reuse.</li></ol><p>Thermal constants, sigmoid melting/coagulation kinetics, all fractions, initial conditions and control settings are explicitly assumed. No measured thermal or DAF validation dataset was supplied. Sources do not certify the wastewater recycle shown here.</p></details>
+<details><summary>4061 + 4071 · Suggested experiments & reproducibility</summary><p><b>4061:</b> hold controls fixed, vary feed fat/protein and recycle fraction, compare product purity and yield, report all water/fat/protein losses and transient accumulation. Separate initial inventory from cumulative external feed. Examine how incomplete melting and coagulation alter downstream partitions.</p><p><b>4071:</b> compare manual and PI steam control at the same initial condition, change the temperature setpoint, apply +25% feed disturbance, then repeat with different Kp/Ti. Compare DAF air control in the same connected experiment. Repeat at zero and nonzero water recycle; measure delayed contaminant feedback, makeup displacement and purge. Use CSV for settling time, offset and saturation analysis with declared definitions.</p><p>The CSV includes time, process states, setpoints, all parameters, component inventories, stream rates, closure, solver diagnostics and cumulative mass in/out. Run/pause uses 0.1 model min per 100 ms wall-clock tick; browser scheduling is not a real-time guarantee. Reset restores all inputs and initial inventories. Charts show the most recent 120 model minutes. Source files and tests rebuild the embedded scripts exactly.</p><p>AI-assisted implementation by Hermes Agent (Nous Research), session-reported gpt-6.1-sol via openai-codex. Project theme and course context were supplied by the user. No independent experimental validation or second-model review is claimed. This is an educational simulation, not engineering design, a compliance model, or operating instructions. v1 remains separate and unchanged.</p></details></div></section><footer>MEAT / PROCESS LAB · Assumed inputs, calculated outputs · Educational use only · No experimental, food-safety or discharge-compliance validation</footer></main>
+<script id="model-source">(function(g){
+'use strict';
+/** Implicit trapezoid: solve endpoint residual by fixed-point iteration. */
+function cn(y0,f,h){
+ if(!Array.isArray(y0)||!y0.every(Number.isFinite)||!(h>0&&Number.isFinite(h)))throw Error('Invalid CN inputs');
+ const f0=f(y0);let y=y0.slice(),residual=Infinity;
+ for(let iterations=1;iterations<=100;iterations++){
+  const fy=f(y),next=y0.map((v,i)=>v+h*.5*(f0[i]+fy[i]));
+  if(!next.every(Number.isFinite))throw Error('Nonfinite implicit iterate');
+  const fn=f(next);residual=Math.max(...next.map((v,i)=>Math.abs(v-y0[i]-h*.5*(f0[i]+fn[i]))/(1+Math.abs(v))));
+  y=next;if(residual<1e-11)return {y,iterations,residual};
+ }
+ throw Error('CN endpoint did not converge');
+}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),sum=a=>a.reduce((s,v)=>s+v,0);
+const groups=a=>[a[0],a[1]+a[2],a[3]+a[4]];
+function defaults(){return {feed:1000/60,fat:.35,protein:.15,feedT:20,water:8,recycle:.65,sp:72,autoT:true,manualSteam:.35,kpT:.025,tiT:4,airSP:60000,autoAir:true,manualAir:.5,kpAir:.00008,tiAir:5,maxSteam:4,tauH:4,tauD:5,tauR:3,cp:3.5,steamH:2676,latent:60,UA:.2};}
+function validate(p){
+ for(const k of Object.keys(defaults()))if(typeof defaults()[k]==='number'&&!Number.isFinite(p[k]))throw Error('Nonfinite parameter: '+k);
+ if(p.fat<0||p.protein<0||p.fat+p.protein>1)throw Error('Feed fractions must be nonnegative and sum to at most one');
+ if(p.feed<0||p.water<0||p.recycle<0||p.recycle>.85||p.manualSteam<0||p.manualSteam>1||p.manualAir<0||p.manualAir>1||p.sp<20||p.sp>95||p.airSP<0||p.kpT<0||p.kpAir<0||p.UA<0||p.latent<0||[p.tauH,p.tauD,p.tauR,p.cp,p.steamH,p.maxSteam,p.tiT,p.tiAir].some(v=>v<=0))throw Error('Parameter outside assumed range');
+}
+function initial(p=defaults()){
+ validate(p);const y=[65,12,12,7,4,100*p.cp*55,90,1,2,3,4,28,.2,.5,1,.3,.35,0,.5,0,0,0,0,0,0,0];
+ return {t:0,y,initial:groups(y.slice(0,5).map((v,i)=>v+y[6+i]+y[11+i])),solver:{residual:0,iterations:0,substeps:0,rejected:0}};
+}
+function rates(y,p){
+ const H=y.slice(0,5),D=y.slice(6,11),R=y.slice(11,16),hm=sum(H),rm=sum(R);
+ const temperature=y[5]/(p.cp*hm),steam=p.maxSteam*y[16];
+ const recycleOut=R.map(v=>v*(rm>0?Math.min(1/p.tauR,p.water/rm):0));
+ const overflow=R.map((v,i)=>v/p.tauR-recycleOut[i]);
+ const fresh=Math.max(0,p.water-sum(recycleOut));
+ const feed=[p.feed*(1-p.fat-p.protein),p.feed*p.fat,0,p.feed*p.protein,0];
+ const heaterOut=H.map(v=>v/p.tauH);
+ const proteinProduct=heaterOut.map((v,i)=>v*[.02,.02,.02,.03,.9][i]);
+ const fatProduct=heaterOut.map((v,i)=>(v-proteinProduct[i])*[.015,.05,.9,.01,.01][i]);
+ const wastewater=heaterOut.map((v,i)=>v-proteinProduct[i]-fatProduct[i]);
+ const skim=D.map((v,i)=>i===0||i===3?0:v*([0,.08,.04,0,.03][i]+[0,.3,.6,0,.4][i]*y[18]));
+ skim[0]=.1*sum(skim)*D[0]/(D[0]+1);
+ const clarified=D.map(v=>v/p.tauD),recycleIn=clarified.map(v=>v*p.recycle),purge=clarified.map(v=>v*(1-p.recycle));
+ const melt=.4/(1+Math.exp(-(temperature-45)/4))*H[1];
+ const coag=.25/(1+Math.exp(-(temperature-65)/4))*H[3];
+ const externalIn=groups(feed);externalIn[0]+=fresh+steam;
+ const externalOut=groups(fatProduct.map((v,i)=>v+proteinProduct[i]+skim[i]+purge[i]+overflow[i]));
+ const airC=1e6*(D[1]+D[2]+D[4])/Math.max(sum(D),1e-9);
+ const dissolvedC=1e6*D[3]/Math.max(sum(D),1e-9);
+ const rawT=.35+p.kpT*(p.sp-temperature)+y[17],rawA=.5+p.kpAir*(airC-p.airSP)+y[19];
+ const commandT=p.autoT?clamp(rawT,0,1):p.manualSteam,commandA=p.autoAir?clamp(rawA,0,1):p.manualAir;
+ return {H,D,R,temperature,steam,recycleOut,recycleIn,overflow,fresh,feed,heaterOut,proteinProduct,fatProduct,wastewater,skim,clarified,purge,melt,coag,externalIn,externalOut,airC,dissolvedC,rawT,rawA,commandT,commandA};
+}
+function derivative(y,p){
+ const r=rates(y,p),d=Array(y.length).fill(0);
+ for(let i=0;i<5;i++){
+  d[i]=r.feed[i]+r.recycleOut[i]+(i===0?r.fresh+r.steam:0)-r.heaterOut[i];
+  d[6+i]=r.wastewater[i]-r.clarified[i]-r.skim[i];
+  d[11+i]=r.recycleIn[i]-r.recycleOut[i]-r.overflow[i];
+ }
+ d[1]-=r.melt;d[2]+=r.melt;d[3]-=r.coag;d[4]+=r.coag;
+ d[5]=p.cp*(p.feed*p.feedT+r.fresh*20+sum(r.recycleOut)*25-sum(r.heaterOut)*r.temperature)+r.steam*p.steamH-p.UA*(r.temperature-20)-p.latent*r.melt;
+ d[16]=(r.commandT-y[16])/.5;
+ d[17]=p.autoT?p.kpT*(p.sp-r.temperature)/p.tiT+(r.commandT-r.rawT)/2:(p.manualSteam-.35-p.kpT*(p.sp-r.temperature)-y[17])/.5;
+ d[18]=(r.commandA-y[18])/.7;
+ d[19]=p.autoAir?p.kpAir*(r.airC-p.airSP)/p.tiAir+(r.commandA-r.rawA)/2:(p.manualAir-.5-p.kpAir*(r.airC-p.airSP)-y[19])/.5;
+ for(let i=0;i<3;i++){d[20+i]=r.externalIn[i];d[23+i]=r.externalOut[i];}
+ return d;
+}
+function step(s,p,dt){
+ validate(p);if(!(Number.isFinite(dt)&&dt>0&&dt<=10))throw Error('Advance must be >0 and ≤10 min');
+ let y=s.y.slice(),remaining=dt,substeps=0,rejected=0,iterations=0,residual=0;
+ while(remaining>1e-12){
+  let h=Math.min(.1,remaining),sol;
+  while(true){
+   try{
+    sol=cn(y,z=>derivative(z,p),h);
+    if(sol.y.slice(0,17).some(v=>v<0)||sol.y[16]>1||sol.y[18]<0||sol.y[18]>1)throw Error('Positivity or actuator bounds');
+    break;
+   }catch(e){rejected++;h/=2;if(h<1e-6)throw Error('Unable to solve safely: '+e.message);}
+  }
+  y=sol.y;remaining-=h;substeps++;iterations=Math.max(iterations,sol.iterations);residual=Math.max(residual,sol.residual);
+ }
+ return {t:s.t+dt,y,initial:s.initial.slice(),solver:{substeps,rejected,iterations,residual}};
+}
+function metrics(s,p){
+ const r=rates(s.y,p),stored=groups(r.H.map((v,i)=>v+r.D[i]+r.R[i]));
+ const closure=stored.map((v,i)=>v-s.initial[i]-s.y[20+i]+s.y[23+i]);
+ const dy=derivative(s.y,p),accum=groups(dy.slice(0,5).map((v,i)=>v+dy[6+i]+dy[11+i]));
+ return {...r,stored,closure,accum,reused:sum(r.recycleOut),returnContaminants:sum(r.recycleOut.slice(1)),inTotal:sum(r.externalIn),outTotal:sum(r.externalOut),accumTotal:sum(accum),totalClosure:sum(closure),holdup:sum(stored),waterSavings:100*sum(r.recycleOut)/Math.max(p.water,1e-9),saturatedT:s.y[16]>.995||s.y[16]<.005,saturatedAir:s.y[18]>.995||s.y[18]<.005};
+}
+const M={cn,defaults,initial,rates,derivative,validate,groups,step,metrics};g.MeatModel=M;if(typeof module!=='undefined')module.exports=M;
+})(globalThis);
+</script><script>'use strict';
+const $=id=>document.getElementById(id),M=MeatModel;
+const specs={
+ 'feed-inputs':[['feed','Prepared feed','kg/min',0,60,.1],['fat','Fat fraction','kg fat/kg feed',0,1,.01],['protein','Protein fraction','kg protein/kg feed',0,1,.01],['feedT','Feed temperature','°C',5,45,1],['water','Mixed process-water demand','kg/min',0,20,.1],['recycle','Clarified water to reuse','fraction · remainder purged',0,.85,.05]],
+ 'thermal-inputs':[['sp','Temperature setpoint','°C',20,95,1],['manualSteam','Manual steam valve','fraction of 4 kg/min',0,1,.05]],
+ 'air-inputs':[['airSP','Suspended-load setpoint','mg/kg',1000,200000,1000],['manualAir','Manual air effectiveness','normalized fraction',0,1,.05]],
+ 'tuning-inputs':[['kpT','Temperature Kp','fraction/°C',0,.15,.005],['tiT','Temperature Ti','min',.5,30,.5],['kpAir','DAF Kp','fraction/(mg/kg)',0,.0005,.00001],['tiAir','DAF Ti','min',.5,30,.5]]
+};
+let p=M.defaults(),state=M.initial(p),history=[],running=false,timer=null,valid=true;
+const sum=a=>a.reduce((v,x)=>v+x,0),f=(x,n=2)=>Number(x).toFixed(n),sci=x=>Math.abs(x)<1e-13?'0.0e+0':x.toExponential(2);
+Object.entries(specs).forEach(([target,rows])=>{$(target).innerHTML=rows.map(([id,label,unit,min,max,step])=>`<label class="control" for="${id}"><span>${label}<small>${unit}</small></span><input type="number" id="${id}" min="${min}" max="${max}" step="any" value="${p[id]}" aria-label="${label}"></label>`).join('');rows.forEach(([id])=>$(id).addEventListener('input',change));});
+function readInputs(){
+ const q={...p};Object.values(specs).flat().forEach(([id])=>{if($(id).value==='')throw Error('Enter a number for '+id);q[id]=Number($(id).value)});
+ q.autoT=$('autoT').checked;q.autoAir=$('autoAir').checked;M.validate(q);
+ Object.values(specs).flat().forEach(([id,,unit,min,max])=>{if(q[id]<min||q[id]>max)throw Error(id+' is outside the assumed input range ('+min+'–'+max+' '+unit+')')});return q;
+}
+function change(){try{p=readInputs();valid=true;record();render()}catch(e){valid=false;pause();$('status').textContent=e.message;$('status').className='status error';['run','step','advance','disturb','export'].forEach(id=>$(id).disabled=true);}}
+function snapshot(){
+ const m=M.metrics(state,p),row={time_min:state.t,temperature_C:m.temperature,setpoint_C:p.sp,steam_kg_min:m.steam,steam_valve_fraction:state.y[16],DAF_suspended_mg_kg:m.airC,DAF_soluble_protein_mg_kg:m.dissolvedC,DAF_setpoint_mg_kg:p.airSP,air_fraction:state.y[18],freshwater_kg_min:m.fresh,reused_kg_min:m.reused,recycle_contaminants_kg_min:m.returnContaminants,holdup_kg:m.holdup,external_in_kg_min:m.inTotal,external_out_kg_min:m.outTotal,accumulation_kg_min:m.accumTotal,total_closure_kg:m.totalClosure,water_closure_kg:m.closure[0],fat_closure_kg:m.closure[1],protein_closure_kg:m.closure[2],CN_scaled_residual:state.solver.residual,CN_iterations:state.solver.iterations,CN_substeps:state.solver.substeps,CN_rejections:state.solver.rejected};
+ const names=['W','Fs','Fl','Pn','Pc'];for(const [key,stream] of [['feed',m.feed],['fat_product',m.fatProduct],['protein_product',m.proteinProduct],['wastewater',m.wastewater],['DAF_skim',m.skim],['clarified',m.clarified],['recycle_in',m.recycleIn],['reuse',m.recycleOut],['purge',m.purge],['overflow',m.overflow]])stream.forEach((v,i)=>row[key+'_'+names[i]+'_kg_min']=v);
+ state.y.forEach((v,i)=>row['state_'+i]=v);Object.entries(p).forEach(([k,v])=>row['parameter_'+k]=v);return row;
+}
+function record(){history.push(snapshot())}
+function historyCSV(){const cols=Object.keys(history[0]);return cols.join(',')+'\n'+history.map(row=>cols.map(k=>row[k]).join(',')).join('\n')+'\n'}
+function advance(dt){if(!valid)return;try{let left=dt,aggregate={substeps:0,rejected:0,iterations:0,residual:0};while(left>1e-8){const h=Math.min(.1,left);state=M.step(state,p,h);aggregate.substeps+=state.solver.substeps;aggregate.rejected+=state.solver.rejected;aggregate.iterations=Math.max(aggregate.iterations,state.solver.iterations);aggregate.residual=Math.max(aggregate.residual,state.solver.residual);record();left-=h}state={...state,solver:aggregate};history[history.length-1]=snapshot();render()}catch(e){pause();valid=false;$('status').textContent='Solver stopped: '+e.message;$('status').className='status error';['run','step','advance','export'].forEach(id=>$(id).disabled=true);}}
+function pause(){running=false;clearInterval(timer);timer=null;$('run').textContent='Run simulation';$('run-state').textContent='PAUSED'}
+function reset(){pause();p=M.defaults();state=M.initial(p);Object.values(specs).flat().forEach(([id])=>$(id).value=p[id]);$('autoT').checked=p.autoT;$('autoAir').checked=p.autoAir;valid=true;history=[];record();render()}
+function render(){
+ const m=M.metrics(state,p);$('clock').textContent=f(state.t,1);$('run-state').textContent=running?'RUNNING':'PAUSED';$('temperature').textContent=f(m.temperature,1);$('steam').textContent=f(m.steam);$('steam-valve').textContent=f(state.y[16]*100,1);$('sp-readout').textContent=f(p.sp,0);$('freshwater').textContent=f(m.fresh);$('reuse').textContent=f(m.reused);$('load').textContent=f(m.airC,0);$('air-valve').textContent=f(state.y[18]*100,1);
+ $('manualSteam').disabled=p.autoT;$('manualAir').disabled=p.autoAir;['kpT','tiT'].forEach(id=>$(id).disabled=!p.autoT);['kpAir','tiAir'].forEach(id=>$(id).disabled=!p.autoAir);
+ ['run','step','advance','disturb','export'].forEach(id=>$(id).disabled=false);
+ const rate=a=>f(sum(a))+' kg/min',fraction=(a,i)=>sum(a)>0?f(100*M.groups(a)[i]/sum(a),1)+'%':'—';
+ $('pfd-feed').textContent=rate(m.feed);$('pfd-feed-composition').textContent=`F ${fraction(m.feed,1)} / P ${fraction(m.feed,2)}`;
+ $('pfd-steam-rate').textContent=f(m.steam)+' kg/min';$('pfd-steam-energy').textContent=f(m.steam*p.steamH/60,1)+' kW gross enthalpy';$('pfd-valve').textContent=f(state.y[16]*100,1)+'% open';
+ $('pfd-tic').textContent=`SP ${f(p.sp,1)} °C · ${p.autoT?'PI':'MANUAL'}`;$('pfd-temperature').textContent=f(m.temperature,1)+' °C';$('pfd-heater').textContent=f(m.temperature,1)+' °C · '+f(sum(m.H),1)+' kg';
+ $('pfd-makeup').textContent=f(m.fresh)+' kg/min · water';$('pfd-hot').textContent=rate(m.heaterOut);$('pfd-liquid').textContent=rate(m.heaterOut.map((v,i)=>v-m.proteinProduct[i]));
+ $('pfd-protein').textContent=rate(m.proteinProduct);$('pfd-protein-comp').textContent=fraction(m.proteinProduct,2)+' protein · wet solids';$('pfd-fat').textContent=rate(m.fatProduct);$('pfd-fat-comp').textContent=fraction(m.fatProduct,1)+' fat';
+ $('pfd-wastewater').textContent=rate(m.wastewater);$('pfd-skim').textContent=rate(m.skim);$('pfd-skim-comp').textContent=`F ${f(M.groups(m.skim)[1],2)} / Pcoag ${f(M.groups(m.skim)[2],2)} kg/min`;
+ $('pfd-daf').textContent=f(m.airC,0)+' mg/kg suspended';$('pfd-clarified').textContent=rate(m.clarified);$('pfd-soluble').textContent='Psol '+f(m.dissolvedC/1000,1)+'k mg/kg';$('pfd-purge').textContent=f(sum(m.purge));$('pfd-recycle-in').textContent=rate(m.recycleIn);$('pfd-bleed').textContent=f(sum(m.overflow));
+ $('pfd-tank').textContent=f(sum(m.R),1)+' kg';$('pfd-reuse').textContent=f(m.reused)+' kg/min · assumed 25 °C';$('pfd-reuse-comp').textContent=`Residual fat + protein ${f(m.returnContaminants,3)} kg/min; not fresh-water quality`;$('pfd-air').textContent=`${f(state.y[18]*100,1)}% · ${p.autoAir?'PI':'MANUAL'} · SP ${f(p.airSP/1000,0)}k mg/kg`;
+ $('return-info').innerHTML=`↶ TK-301 → H-101: <b>${f(m.reused)} kg/min</b> returned mixture, including <b>${f(m.returnContaminants,3)} kg/min fat + protein</b>. Fresh makeup <b>${f(m.fresh)} kg/min</b> closes a <b>${f(p.water)} kg/min</b> mixed-water demand. Reuse is not fresh-water quality.`;
+ $('thermal-info').textContent=`Steam gross enthalpy: ${f(m.steam*p.steamH/60,1)} kW · 100% condensate included`;
+ $('transform-info').textContent=`Fat melting: ${f(m.melt)} · Protein coagulation: ${f(m.coag)} kg/min`;
+ for(const [id,value] of [['mass-in',m.inTotal],['mass-out',m.outTotal],['mass-accum',m.accumTotal],['holdup',m.holdup]])$(id).textContent=f(value,3);
+ for(const [id,value] of [['mass-closure',m.totalClosure],['water-closure',m.closure[0]],['fat-closure',m.closure[1]],['protein-closure',m.closure[2]]])$(id).textContent=sci(value);
+ $('solver').textContent=`Crank–Nicolson · max h 0.1 min · last advance: ${state.solver.substeps} accepted substep(s), ${state.solver.rejected} rejected trial(s), max ${state.solver.iterations} iterations · worst scaled endpoint residual ${sci(state.solver.residual)} (limit 1e−11).`;
+ const rows=[['Prepared feed',m.feed],['Freshwater',[m.fresh,0,0,0,0]],['Condensed steam',[m.steam,0,0,0,0]],['Heater discharge',m.heaterOut],['Fat-rich product',m.fatProduct],['Protein-rich solids',m.proteinProduct],['Wastewater to DAF',m.wastewater],['DAF fat + protein skim',m.skim],['Clarified DAF outlet',m.clarified],['Clarified to reuse tank',m.recycleIn],['Reuse to heater (internal)',m.recycleOut],['Clarified-water purge',m.purge],['Reuse-tank excess bleed',m.overflow]];
+ $('stream-rows').innerHTML=rows.map(([label,x])=>'<tr><td>'+label+'</td><td>'+f(sum(x),3)+'</td>'+M.groups(x).map(v=>'<td>'+f(v,3)+'</td>').join('')+'</tr>').join('');
+ const skim=M.groups(m.skim);$('dissolved-info').textContent=`Skim captures ${f(skim[1],3)} kg/min fat and ${f(skim[2],3)} kg/min coagulated protein, plus ${f(skim[0],3)} kg/min entrained water. Clarified soluble/native protein: ${f(m.dissolvedC,0)} mg/kg. This soluble load remains in both purge and process-water recycle.`;
+ const warning=[m.saturatedT?'Steam actuator at limit; temperature setpoint may be unreachable.':'',m.saturatedAir?'DAF air at limit; suspended-load setpoint may be unreachable.':'',m.temperature<20||m.temperature>95?'Temperature outside assumed 20–95 °C domain; no boiling/pressure prediction.':''].filter(Boolean).join(' ');
+ $('status').className='status'+(warning?' warning':'');$('status').textContent=`${running?'Running':'Paused'} · Steam ${p.autoT?'PI':'manual'} / DAF ${p.autoAir?'PI':'manual'} · ${warning||'Inventories and recycle are coupled. Warm-start transient; all coefficients assumed.'}`;
+ draw('thermal-chart',[['temperature_C','#205944',''],['setpoint_C','#ad7c23','6 4'],['steam_valve_pct','#497f95','3 3']],Math.max(100,m.temperature*1.05),'°C / valve %');
+ draw('daf-chart',[['DAF_suspended_mg_kg','#205944',''],['DAF_setpoint_mg_kg','#ad7c23','6 4']],0,'mg/kg');
+}
+function draw(id,series,fixedMax,unit){
+ const start=Math.max(0,state.t-120),end=Math.max(start+10,state.t),all=history.filter(v=>v.time_min>=start),stride=Math.max(1,Math.floor(all.length/800)),rows=all.filter((r,i)=>i%stride===0||i===all.length-1);
+ const value=(r,key)=>key==='steam_valve_pct'?100*r.steam_valve_fraction:r[key];const ymax=fixedMax||Math.max(1000,...rows.flatMap(r=>series.map(([key])=>value(r,key))))*1.1;
+ const x=t=>55+440*(t-start)/(end-start),y=v=>205-175*v/ymax;let svg=`<text x="55" y="15" fill="#626d66" font-size="11" font-family="Consolas,monospace">${unit}</text>`;
+ for(let j=0;j<5;j++){const v=j*ymax/4;svg+=`<path d="M55 ${y(v)}H495" stroke="#d6d9cf"/><text x="49" y="${y(v)+4}" text-anchor="end" fill="#626d66" font-size="11" font-family="Consolas,monospace">${v>=1000?f(v/1000,0)+'k':f(v,0)}</text>`;const t=start+(end-start)*j/4;svg+=`<text x="${x(t)}" y="224" text-anchor="middle" fill="#626d66" font-size="10" font-family="Consolas,monospace">${f(t,1)}</text>`}
+ svg+='<text x="492" y="242" text-anchor="end" fill="#626d66" font-size="10">Time / min · latest 120</text>';
+ series.forEach(([key,color,dash])=>{svg+=`<polyline points="${rows.map(r=>x(r.time_min)+','+y(value(r,key))).join(' ')}" stroke="${color}" fill="none" stroke-width="2.3" stroke-dasharray="${dash}"/>`;if(rows.length===1)svg+=`<circle cx="${x(rows[0].time_min)}" cy="${y(value(rows[0],key))}" r="3" fill="${color}"/>`});$(id).innerHTML=svg;
+}
+$('run').onclick=()=>{if(running)pause();else{running=true;$('run').textContent='Pause simulation';timer=setInterval(()=>advance(.1),100)}render()};
+$('step').onclick=()=>advance(.1);$('advance').onclick=()=>advance(10);$('reset').onclick=reset;
+$('disturb').onclick=()=>{$('feed').value=Math.min(60,p.feed*1.25);change()};
+$('export').onclick=()=>{const url=URL.createObjectURL(new Blob([historyCSV()],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='Meat-Process-Lab-v2-history.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$('autoT').onchange=change;$('autoAir').onchange=change;
+for(const tab of ['console','notes'])$('tab-'+tab).onclick=()=>{for(const id of ['console','notes']){$(id).hidden=id!==tab;$('tab-'+id).setAttribute('aria-selected',String(id===tab));$('tab-'+id).setAttribute('aria-pressed',String(id===tab))}};
+let pfdScale=1;
+function zoomPFD(scale){pfdScale=Math.max(.2,Math.min(2,scale));$('pfd').style.width=(1280*pfdScale)+'px';$('pfd-scale').textContent=Math.round(100*pfdScale)+'%'}
+$('pfd-zoom-in').onclick=()=>zoomPFD(pfdScale+.15);$('pfd-zoom-out').onclick=()=>zoomPFD(pfdScale-.15);$('pfd-fit').onclick=()=>zoomPFD(Math.min(1,($('pfd-viewport').clientWidth-4)/1280));
+window.Lab={get state(){return state},get parameters(){return {...p}},get history(){return history},metrics:()=>M.metrics(state,p),advance,reset,historyCSV};
+record();render();
+</script></body></html>

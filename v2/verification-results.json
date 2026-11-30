@@ -1,0 +1,110 @@
+{
+  "verified_at_local": "2026-11-30T14:24:15.603627-05:00",
+  "passed": true,
+  "suite_count": 8,
+  "legacy_sources_unchanged": true,
+  "legacy_source_SHA256": {
+    "Meat-Process-Lab.html": "b823bb97e494af3fe1097b2ebb976cd0fd25c180ac69a2f5667f49a1b5b72554",
+    "model.js": "8587b76b2c05e63eff72a6ae800002f545d8a3d6c835e73ea51db8d9d6bd5910",
+    "tests.cjs": "9e4f8bb5d1681dab2ce3c3a30b492914026a967790adb2951373c101a54235f7",
+    "verification.cjs": "b851b9f394d1cb73476c9fbb49e99ebe24611224d640bcf631b64a574f54624c",
+    "browser_check.py": "add8a194fd72c6c3c4771f0b29bf62ae9c4659fe88f32134f4a85131abfb0e47",
+    "README.md": "71afbfcdc00047a87fedecdff98827480354254565bac0fd576fb5cfba800528"
+  },
+  "v2_source_SHA256": {
+    "Meat-Process-Lab-v2.html": "11015e8e43c6e39eee9a0836cb005beeb4280657724d625d366fcc91c3d15d19",
+    "model.js": "5cb52ce741a7cb9e031f9127ec8c713b4677c6466e259c1a9f305e77844f71fb",
+    "app.js": "8c028cb45a8c9e173cacc6a0f2a33ac56c13e4bf0d58dd00a317480db2b259ce",
+    "pfd.html": "8ed040eae0ec970b178ee47cc116e325d346ebd10ab8a41bb03eb1bd14018672",
+    "console.template.html": "c84a4037d75c45e999f5b2ac00eeaed6330bf33d9fb91f66f55ee61dcfe9f13d",
+    "build.cjs": "1ddd1efbeae0d1b406aa05953ea5607e77cf234b9d36a4d3c0b78de5c0f4fad3",
+    "tests.cjs": "147422149b7b7d6a7b96a81c18c61834511c9db509a0a7a07f251a875df0dfe2",
+    "extended-tests.cjs": "f3f82b341362cff929e8035b130b27c80dafd0dc4d09fc80c89d2fb418e6be24",
+    "verification.cjs": "5aa4a6180d0725f96b970ba713f42d31b5608ec36aad0f68773a3d5d8fdd453b",
+    "browser_check.py": "331f170bc4b8f75ca750da8c307acbd07728ff84a42f29584d6753cecf6f9cf5",
+    "verify_all.py": "0d5be7fe672a1c86bb2390764033273c5749b7e91d03d5d94986d1b8dbdd6440",
+    "README.md": "a685cb93f78429f3603a4a8f708cd73903dcdc7de2a2f66e4c6b071668ae49cb"
+  },
+  "results": [
+    {
+      "command": [
+        "node",
+        "build.cjs"
+      ],
+      "returncode": 0,
+      "stdout": "Built standalone HTML (57499 bytes)",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "tests.cjs"
+      ],
+      "returncode": 0,
+      "stdout": "PASS implicit CN identity, residual and second-order convergence\nPASS coupled heating, split, transformations, DAF skim and instantaneous component closure\nPASS 120-min CN process, PI temperature, mass closure, contaminant recycle, no-steam/no-recycle counterfactuals, adaptive positivity\n{\"time\":119.99999999999746,\"temperature\":72.00000000904609,\"fresh\":8.881784197001252e-16,\"reused\":7.999999999999999,\"closure\":[-2.0463630789890885e-12,-6.252776074688882e-12,4.547473508864641e-13],\"maxResidual\":9.9264557582702e-12}\nPASS recycle overflow closure and DAF PI target\nPASS nonfinite parameters, invalid times/actuator bounds and oversized/nonfinite advance rejected",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "extended-tests.cjs"
+      ],
+      "returncode": 0,
+      "stdout": "PASS 18 60-min corner scenarios, full endpoint residual, coupled second order, dirty-recycle feedback, zero-flow limits and PI feed-step rejection\n{\"scenario_count\":18,\"scenario_minutes\":60,\"worst_component_closure_kg\":1.057287590811029e-11,\"worst_scaled_residual\":9.992132394946145e-12,\"coupled_CN_order_ratio\":4.006680870444762,\"direct_endpoint_residual\":1.1966708555732486e-12,\"temperature_after_feed_step\":71.99999999861231}",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "verification.cjs"
+      ],
+      "returncode": 0,
+      "stdout": "PASS self-contained HTML, exact embedded sources, syntax, integrated control surface and notes",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--with",
+        "playwright",
+        "python",
+        "browser_check.py"
+      ],
+      "returncode": 0,
+      "stdout": "{\"browser\": \"headless Microsoft Edge\", \"passed\": true, \"checks\": [\"offline local-file startup\", \"integrated console\", \"engineering PFD / 14 live streams\", \"unique IDs / visible product and recycle labels\", \"equipment tags / dashed temperature-control instrumentation\", \"PFD zoom and fit controls\", \"PFD text inside drawing sheet\", \"PFD live feed-rate updates\", \"mobile PFD internal pan and fit\", \"initial chart state markers\", \"step\", \"advance\", \"aggregate CN diagnostics\", \"disturbance\", \"manual steam dynamics\", \"PI mode and setpoint\", \"recycle shutdown/freshwater replacement\", \"mass balance\", \"run/pause\", \"CSV download\", \"notes\", \"reset\", \"manual DAF air dynamics\", \"120-minute dual PI tracking\", \"invalid composition guard\", \"390px/768px overflow\", \"no page errors\", \"zero network requests\"], \"errors\": [], \"network_requests\": [], \"csv_rows\": 815}",
+      "stderr": "warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead."
+    },
+    {
+      "command": [
+        "node",
+        "C:\\Users\\kiswilkp\\Downloads\\Meat-Process-Lab\\tests.cjs"
+      ],
+      "returncode": 0,
+      "stdout": "PASS separation default total balance\nPASS exact constant-input dynamics and immutable state",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "C:\\Users\\kiswilkp\\Downloads\\Meat-Process-Lab\\verification.cjs"
+      ],
+      "returncode": 0,
+      "stdout": "PASS 198 separation cases: component closure and nonnegativity\nPASS invalid composition and zero flow\nPASS PI convergence, disturbance continuity/rejection, saturation, anti-windup\nPASS embedded model equality and both script syntax checks",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--with",
+        "playwright",
+        "python",
+        "C:\\Users\\kiswilkp\\Downloads\\Meat-Process-Lab\\browser_check.py"
+      ],
+      "returncode": 0,
+      "stdout": "{\"browser\": \"headless Edge\", \"checks\": [\"defaults\", \"invalid composition\", \"reset separation\", \"tab switching\", \"advance dynamics\", \"feed disturbance\", \"run/pause\", \"reset control state\", \"390px responsive overflow\", \"no JS errors\"], \"errors\": []}",
+      "stderr": "warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead."
+    }
+  ]
+}

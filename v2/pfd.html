@@ -1,0 +1,93 @@
+<section class="panel pfd-panel" id="pfd-panel" aria-labelledby="pfd-heading">
+<div class="pfd-heading"><div><div class="section-label">PFD-001 · Integrated material & temperature-control boundary</div><h2 id="pfd-heading">Steam conditioning → product separation → water recovery</h2></div><div class="pfd-tools"><button id="pfd-zoom-out" aria-label="Zoom process flow diagram out">−</button><output id="pfd-scale">100%</output><button id="pfd-zoom-in" aria-label="Zoom process flow diagram in">+</button><button id="pfd-fit">Fit diagram</button></div></div>
+<div class="pfd-legend" aria-label="Stream color legend"><span style="--swatch:#344f43">Feed / heated process</span><span style="--swatch:#a65437">Steam / enthalpy</span><span style="--swatch:#ad7c23">Fat-rich</span><span style="--swatch:#966153">Protein-rich</span><span style="--swatch:#497f95">Aqueous / purge</span><span style="--swatch:#287263">Process reuse</span><span class="signal-key" style="--swatch:#6c716a">Instrument signal</span></div>
+<div class="pfd-viewport" id="pfd-viewport" tabindex="0" aria-label="Pan the process flow diagram horizontally or vertically; zoom controls are above">
+<svg id="pfd" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 690" width="1280" height="690" role="img" aria-labelledby="pfd-title pfd-desc">
+<title id="pfd-title">Live engineering process flow diagram, PFD-001</title><desc id="pfd-desc">Prepared feed, freshwater, returned water and valve-controlled steam enter H-101. Temperature measurement TT-101 feeds TIC-101, which controls TCV-101. S-101 removes protein-rich solids, S-102 recovers fat. Wastewater enters DAF-201; fat and coagulated protein leave as skim. Clarified water splits to purge and TK-301. Stored reuse returns to H-101; excess tank drainage bleeds to purge. All numbered stream rates are live. No DAF internal air-saturation recycle is modeled.</desc>
+<defs>
+ <marker id="pfd-process" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#344f43"/></marker>
+ <marker id="pfd-steam" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#a65437"/></marker>
+ <marker id="pfd-arrow-fat" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#ad7c23"/></marker>
+ <marker id="pfd-arrow-protein" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#966153"/></marker>
+ <marker id="pfd-water" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#497f95"/></marker>
+ <marker id="pfd-arrow-reuse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#287263"/></marker>
+ <marker id="pfd-signal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#6c716a"/></marker>
+</defs>
+<!-- Material lines are routed separately from dashed instrumentation. -->
+<g fill="none" stroke-width="2.6" stroke-linejoin="round">
+ <path class="pfd-pipe" stroke="#344f43" marker-end="url(#pfd-process)" d="M22 285H180"/>
+ <path stroke="#a65437" marker-end="url(#pfd-steam)" d="M240 88V241"/>
+ <path stroke="#497f95" marker-end="url(#pfd-water)" d="M22 400H140V285H178"/>
+ <path stroke="#344f43" marker-end="url(#pfd-process)" d="M290 285H410"/>
+ <path stroke="#344f43" marker-end="url(#pfd-process)" d="M500 285H620"/>
+ <path stroke="#497f95" marker-end="url(#pfd-water)" d="M710 285H840"/>
+ <path stroke="#966153" marker-end="url(#pfd-arrow-protein)" d="M455 350V455H550"/>
+ <path stroke="#ad7c23" marker-end="url(#pfd-arrow-fat)" d="M665 255V205H785"/>
+ <path stroke="#ad7c23" marker-end="url(#pfd-arrow-fat)" d="M935 250V205H1045"/>
+ <path stroke="#497f95" marker-end="url(#pfd-water)" d="M1050 285H1180V475"/>
+ <path stroke="#497f95" marker-end="url(#pfd-water)" d="M1180 390H1255"/>
+ <path stroke="#497f95" marker-end="url(#pfd-water)" d="M1180 540H1255"/>
+ <path stroke="#287263" marker-end="url(#pfd-arrow-reuse)" d="M1125 580V625H105V285H177"/>
+ <path stroke="#287263" marker-end="url(#pfd-arrow-reuse)" d="M800 625H630"/>
+</g>
+<!-- Equipment symbols represent only the actual modeled inventories/splits. -->
+<g class="equipment">
+ <path d="M180 255Q180 240 235 240Q290 240 290 255V330Q290 345 235 345Q180 345 180 330Z" fill="#eef1e8" stroke="#344f43" stroke-width="2"/>
+ <path d="M180 255Q235 270 290 255M195 312L208 304 222 315 237 304 251 315 270 305" fill="none" stroke="#84998b" stroke-width="1.5"/>
+ <path d="M240 241V278L225 292M240 278L255 292" fill="none" stroke="#a65437" stroke-width="2.5"/>
+ <path d="M410 255H500V322L455 350 410 322Z" fill="#f3ece7" stroke="#806256" stroke-width="2"/>
+ <path d="M424 273H486M430 308L455 328 480 308" fill="none" stroke="#ac9183" stroke-width="1.5"/>
+ <path d="M620 255H710V322L665 350 620 322Z" fill="#f6f0de" stroke="#8c753e" stroke-width="2"/>
+ <path d="M634 276H697M634 305H697M665 305V334" fill="none" stroke="#bea66f" stroke-width="1.5"/>
+ <rect x="840" y="250" width="210" height="90" rx="3" fill="#edf3f2" stroke="#497f95" stroke-width="2"/>
+ <path d="M850 268H1040" stroke="#ad7c23" stroke-width="5"/><path d="M849 313H1040" stroke="#9bb5be" stroke-width="1.5"/>
+ <g fill="#fffefa" stroke="#86a8b4" stroke-width="1"><circle cx="867" cy="299" r="4"/><circle cx="886" cy="285" r="3"/><circle cx="907" cy="304" r="4"/><circle cx="933" cy="290" r="3"/><circle cx="959" cy="303" r="4"/><circle cx="987" cy="286" r="3"/><circle cx="1021" cy="299" r="4"/></g>
+ <path d="M1070 487Q1070 475 1125 475Q1180 475 1180 487V568Q1180 580 1125 580Q1070 580 1070 568Z" fill="#edf3ee" stroke="#287263" stroke-width="2"/>
+ <path d="M1070 487Q1125 500 1180 487M1076 516H1174" fill="none" stroke="#7ca798" stroke-width="1.5"/>
+</g>
+<!-- A drawn control valve, not a decorative icon. Vertical flow / horizontal actuator. -->
+<g stroke="#a65437" stroke-width="2" fill="#fffefa"><path d="M228 150H252L240 165Z M228 180H252L240 165Z"/><path d="M240 165H265V151"/><path d="M254 151A11 11 0 0 1 276 151Z"/></g>
+<g class="pfd-junctions"><circle cx="105" cy="285" r="4" fill="#287263"/><circle cx="140" cy="285" r="4" fill="#497f95"/><circle cx="1180" cy="390" r="4" fill="#497f95"/></g>
+<!-- TT / TIC steam feedback and DAF suspended-load controller signals. -->
+<g fill="none" stroke="#6c716a" stroke-width="1.7" stroke-dasharray="6 5">
+ <path class="signal" marker-end="url(#pfd-signal)" d="M290 272L319 228"/>
+ <path class="signal" marker-end="url(#pfd-signal)" d="M340 193V102H369"/>
+ <path class="signal" marker-end="url(#pfd-signal)" d="M400 132V165H277"/>
+ <path class="signal" marker-end="url(#pfd-signal)" d="M1080 285V438H858V456"/>
+ <path class="signal" marker-end="url(#pfd-signal)" d="M830 480H803V365H872V340"/>
+</g>
+<g class="pfd-instrument" fill="#fffefa" stroke="#6c716a" stroke-width="1.5"><circle cx="340" cy="215" r="22"/><circle cx="400" cy="102" r="30"/><circle cx="858" cy="480" r="25"/></g>
+<g class="pfd-text">
+ <text x="340" y="211" text-anchor="middle" class="pfd-instrument-label">TT</text><text x="340" y="224" text-anchor="middle" class="pfd-instrument-label">101</text>
+ <text x="400" y="99" text-anchor="middle" class="pfd-instrument-label">TIC</text><text x="400" y="113" text-anchor="middle" class="pfd-instrument-label">101</text>
+ <text x="440" y="98">TIC-101 / temperature</text><text id="pfd-tic" x="440" y="119" class="pfd-live">SP 72 °C · PI</text>
+ <text x="282" y="150" class="pfd-small">TCV-101</text><text id="pfd-valve" x="282" y="179" class="pfd-live">35.0% open</text>
+ <text x="858" y="477" text-anchor="middle" class="pfd-instrument-label">AIC</text><text x="858" y="490" text-anchor="middle" class="pfd-instrument-label">201</text>
+ <text x="815" y="525">AIC-201 / air effectiveness</text><text id="pfd-air" x="815" y="546" class="pfd-live">50% · PI</text>
+ <text x="815" y="565" class="pfd-small">Dashed signal; gas mass not modeled.</text>
+ <text x="235" y="369" text-anchor="middle" class="pfd-tag">H-101</text><text x="235" y="389" text-anchor="middle">Injector / conditioning</text><text id="pfd-heater" x="235" y="414" text-anchor="middle" class="pfd-live">55.0 °C · 100.0 kg</text>
+ <text id="pfd-temperature" x="235" y="328" text-anchor="middle" class="pfd-live">55.0 °C</text>
+ <text x="455" y="375" text-anchor="middle" class="pfd-tag">S-101</text><text x="455" y="395" text-anchor="middle">Protein / solids split</text>
+ <text x="665" y="375" text-anchor="middle" class="pfd-tag">S-102</text><text x="665" y="395" text-anchor="middle">Fat / aqueous split</text>
+ <text x="945" y="370" text-anchor="middle" class="pfd-tag">DAF-201</text><text x="945" y="390" text-anchor="middle">Fat + coagulated-protein flotation</text><text id="pfd-daf" x="945" y="414" text-anchor="middle" class="pfd-live">70,000 mg/kg suspended</text>
+ <text x="1125" y="605" text-anchor="middle" class="pfd-tag">TK-301 / reuse buffer</text><text id="pfd-tank" x="1125" y="551" text-anchor="middle" class="pfd-live">30.0 kg</text><text x="1125" y="569" text-anchor="middle" class="pfd-small">Assumed 25 °C return</text>
+ <g data-stream="S01"><text x="22" y="221" class="pfd-stream-id">S01 / PREPARED FEED</text><text id="pfd-feed" x="22" y="243" class="pfd-live"></text><text id="pfd-feed-composition" x="22" y="263" class="pfd-small"></text></g>
+ <g data-stream="S02"><text x="180" y="38" class="pfd-stream-id" fill="#a65437">S02 / STEAM</text><text id="pfd-steam-rate" x="180" y="60" class="pfd-live"></text><text id="pfd-steam-energy" x="180" y="79" class="pfd-small"></text></g>
+ <g data-stream="S03"><text x="22" y="436" class="pfd-stream-id" fill="#497f95">S03 / FRESH MAKEUP</text><text id="pfd-makeup" x="22" y="457" class="pfd-live"></text></g>
+ <g data-stream="S04"><text x="295" y="255" class="pfd-stream-id">S04 / HOT</text><text id="pfd-hot" x="300" y="276" class="pfd-live"></text></g>
+ <g data-stream="S05"><text x="420" y="483" class="pfd-stream-id" fill="#966153">S05 / PROTEIN-RICH SOLIDS</text><text id="pfd-protein" x="420" y="504" class="pfd-live"></text><text id="pfd-protein-comp" x="420" y="524" class="pfd-small"></text></g>
+ <g data-stream="S06"><text x="620" y="142" class="pfd-stream-id" fill="#ad7c23">S06 / FAT-RICH PRODUCT</text><text id="pfd-fat" x="620" y="164" class="pfd-live"></text><text id="pfd-fat-comp" x="620" y="184" class="pfd-small"></text></g>
+ <g data-stream="S07"><text x="718" y="235" class="pfd-stream-id" fill="#497f95">S07 / WASTEWATER</text><text id="pfd-wastewater" x="725" y="257" class="pfd-live"></text></g>
+ <g data-stream="S08"><text x="900" y="142" class="pfd-stream-id" fill="#ad7c23">S08 / DAF SKIM</text><text id="pfd-skim" x="900" y="164" class="pfd-live"></text><text id="pfd-skim-comp" x="900" y="184" class="pfd-small"></text></g>
+ <g data-stream="S09"><text x="1075" y="236" class="pfd-stream-id" fill="#497f95">S09 / CLARIFIED</text><text id="pfd-clarified" x="1075" y="259" class="pfd-live"></text><text id="pfd-soluble" x="1087" y="325" class="pfd-small"></text></g>
+ <g data-stream="S10"><text x="1253" y="417" text-anchor="end" class="pfd-stream-id" fill="#497f95">S10 / PURGE</text><text id="pfd-purge" x="1253" y="439" text-anchor="end" class="pfd-live"></text></g>
+ <g data-stream="S11"><text x="1057" y="465" text-anchor="end" class="pfd-stream-id" fill="#497f95">S11 / TO REUSE</text><text id="pfd-recycle-in" x="1057" y="486" text-anchor="end" class="pfd-live"></text></g>
+ <g data-stream="S12"><text x="300" y="577" class="pfd-stream-id" fill="#287263">S12 / PROCESS-WATER RECYCLE → H-101</text><text id="pfd-reuse" x="300" y="599" class="pfd-live"></text><text id="pfd-reuse-comp" x="300" y="618" class="pfd-small"></text></g>
+ <g data-stream="S13"><text x="1253" y="512" text-anchor="end" class="pfd-stream-id" fill="#497f95">S13 / BLEED</text><text id="pfd-bleed" x="1253" y="532" text-anchor="end" class="pfd-live"></text></g>
+ <g data-stream="S14"><text x="515" y="257" class="pfd-stream-id">S14 / LIQUID</text><text id="pfd-liquid" x="515" y="277" class="pfd-live"></text></g>
+ <text x="22" y="665" class="pfd-small">All material rates kg/min · compositions mass % · temperature °C · no DAF internal pressurized air-saturation recycle resolved.</text>
+ <text x="22" y="683" class="pfd-small">Steam fully condenses in H-101. Return cooling to 25 °C is assumed outside the energy boundary; no cooler is modeled. Symbols are conceptual, not equipment sizing.</text>
+</g></svg></div>
+<p class="notice pfd-help">Follow stream IDs S01–S14; arrows show actual modeled direction. On narrow screens, pan inside the diagram or use zoom/Fit. Temperature feedback is dashed; process-water reuse is the lower green loop, not an internal DAF air-saturation recycle.</p>
+<div class="loop" id="return-info"></div><div class="subline"><span id="thermal-info"></span><span id="transform-info"></span></div>
+</section>

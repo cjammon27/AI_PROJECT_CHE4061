@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const path=__dirname+'/Meat-Process-Lab-v2.html';assert.ok(fs.existsSync(path),'self-contained operating console must exist');
+const html=fs.readFileSync(path,'utf8'),scripts=[...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(x=>x[1]);
+assert.equal(scripts.length,2);assert.equal(scripts[0],fs.readFileSync(__dirname+'/model.js','utf8'));assert.equal(scripts[1],fs.readFileSync(__dirname+'/app.js','utf8'));scripts.forEach(code=>new vm.Script(code));
+assert.ok(html.includes(fs.readFileSync(__dirname+'/pfd.html','utf8')),'PFD source must be embedded exactly');
+assert.equal((html.match(/data-stream="S\d+"/g)||[]).length,14,'PFD requires all numbered material streams');
+assert.ok(!/src=["']https?:|<link[^>]+href=["']https?:/.test(html),'no remote runtime dependencies');
+for(const id of ['console','notes','run','step','advance','disturb','reset','export','temperature','steam','reuse','mass-closure','solver','thermal-chart','daf-chart','stream-rows'])assert.ok(html.includes('id="'+id+'"'),id);
+for(const term of ['Crank–Nicolson','coagulation','not potable','air-saturation','2676'])assert.ok(html.includes(term),term);
+console.log('PASS self-contained HTML, exact embedded sources, syntax, integrated control surface and notes');

@@ -87,7 +87,7 @@ box.addEventListener("click",function(e){var a=e.target.closest("a.ts");if(!a)re
 q.addEventListener("input",render);
 copyBtn.addEventListener("click",function(){var t=segs.length?segs.map(function(g){return "["+fmt(g.start)+"] "+g.text;}).join("\n"):plain;
   if(navigator.clipboard&&t)navigator.clipboard.writeText(t).then(function(){copyBtn.textContent="Copied";setTimeout(function(){copyBtn.textContent="Copy all";},1500);});});
-function pending(){st.textContent="The transcript will appear here automatically once YouTube finishes generating the video's auto-captions. The site checks for them every few hours.";q.disabled=true;copyBtn.disabled=true;}
+function pending(){st.textContent="The transcript will appear here automatically once YouTube finishes generating the video's auto-captions.";q.disabled=true;copyBtn.disabled=true;}
 fetch("transcript.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}).then(function(d){
   if(d&&d.segments&&d.segments.length){segs=d.segments;
     st.textContent=segs.length+" caption lines"+(d.language?" · "+d.language:"")+(d.fetched?" · pulled from YouTube "+d.fetched.slice(0,10):"");render();return;}

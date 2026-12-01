@@ -3,7 +3,7 @@ name: Fetch presentation transcript
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "17 */6 * * *"  # YouTube often blocks GitHub runners; the transcript can also be filled by hand (final/transcript.txt)
 
 permissions:
   contents: write

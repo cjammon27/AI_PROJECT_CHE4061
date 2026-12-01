@@ -1,0 +1,31 @@
+name: Fetch presentation transcript
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"  # YouTube often blocks GitHub runners; the transcript can also be filled by hand (final/transcript.txt)
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --upgrade yt-dlp
+      - run: python .github/scripts/fetch_transcript.py
+      - name: Commit transcript if it changed
+        run: |
+          if git diff --quiet -- final/transcript.json; then
+            echo "No transcript change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add final/transcript.json
+          git commit -m "Update presentation transcript from YouTube captions"
+          git push

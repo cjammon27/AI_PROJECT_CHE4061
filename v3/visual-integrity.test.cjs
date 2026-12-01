@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict');const fs=require('node:fs');
+const html=fs.readFileSync('START-HERE.html','utf8');const app=fs.readFileSync('app.js','utf8');
+assert(html.includes('class="daf"')&&html.includes('class="phase-visual"'),'Both existing pictures are upgraded');
+assert(!html.includes('Warm feed'),'Feed diagram remains truthful for room-temperature preset');
+assert(!html.includes('class="banner"'),'Yellow disclaimer box removed');
+assert(!html.includes('diagram-wrap process-desktop')&&!html.includes('phase-desktop'),'Crude figures removed');
+assert(!app.includes("$('diagram-feed')")&&!app.includes("$('mobile-bottom')"),'Removed diagram targets no longer crash render');
+for(const id of ['daf-d-feed','daf-d-skim','daf-d-bottom','daf-m-feed','daf-m-skim','daf-m-bottom'])assert(html.includes(`id="${id}"`),`Model-bound ${id} present`);
+assert(html.match(/<section\b/g).length===7,'No added sections');
+console.log('Upgraded pictures retain the exact page section count');

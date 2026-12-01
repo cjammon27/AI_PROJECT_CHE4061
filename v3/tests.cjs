@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict'),M=require('./model.js');const p=M.defaults(),s=M.initial(p),near=(a,b,t=1e-8)=>assert.ok(Math.abs(a-b)<t,`${a} != ${b}`);
+const r=M.rates(s,p),sum=M.total;near(sum(r.feed),p.feed);for(let i=0;i<4;i++)near(r.d[i],r.feed[i]-r.bottom[i]-r.skim[i]);near(r.skim[3],0);near(sum(r.bottom),sum(s.mass)/p.tau);
+let x=s;for(let i=0;i<120;i++)x=M.advance(x,p,1);let m=M.metrics(x,p);assert.ok(m.closure.every(v=>Math.abs(v)<1e-9),m.closure.toString());assert.ok(x.mass.every(v=>v>=0));assert.ok(m.waterPurity>0&&m.waterPurity<100);near(m.tankWaterMgKg+m.tankFatMgKg+m.tankProteinMgKg,1e6,1e-6);
+const frozen=JSON.stringify(x);M.advance(x,p,1);assert.equal(JSON.stringify(x),frozen,'advance must not mutate state');
+const noAir=M.metrics(x,{...p,air:0});near(sum(noAir.skim),0);const noProtein=M.metrics(x,{...p,conditioned:0});assert.equal(noProtein.skim[3],0);
+const cold={...p,temperature:22},hot={...p,temperature:75};let a=M.initial(p),b=M.initial(p);for(let i=0;i<90;i++){a=M.advance(a,cold,1);b=M.advance(b,hot,1)}assert.ok(M.metrics(b,hot).skimGroup[1]>M.metrics(a,cold).skimGroup[1],'assumed hot feed should raise top fat rate');
+const disturbed=M.advance(x,{...p,feed:p.feed*1.25},.1);assert.ok(Math.abs(disturbed.mass[0]-x.mass[0])<1,'feed step must preserve inventory continuity');
+for(const bad of [{...p,water:90},{...p,air:2},{...p,feed:NaN},{...p,tau:0}])assert.throws(()=>M.validate(bad));assert.throws(()=>M.advance(s,p,0));assert.throws(()=>M.advance(s,p,31));
+const zero={...p,feed:0};let z=M.initial(zero);for(let i=0;i<100;i++)z=M.advance(z,zero,1);assert.ok(z.mass.every(v=>v>=0));assert.ok(M.metrics(z,zero).closure.every(v=>Math.abs(v)<1e-9));
+console.log(JSON.stringify({passed:true,tests:'mass balance, long transient, immutability, concentration, cold/hot, zero air, zero feed, invalid inputs',time_min:x.time,water_purity_pct:m.waterPurity,max_component_residual_kg:Math.max(...m.closure.map(Math.abs))}));

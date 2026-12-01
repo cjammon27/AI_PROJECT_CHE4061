@@ -15,12 +15,7 @@ h2{font-size:1.35rem;margin:2.2rem 0 .8rem}
 p.lead{color:var(--muted);margin:0 0 1.5rem}
 a{color:var(--accent)}
 .video{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
-.video{display:block}
-.video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
-.video:hover img{opacity:1}
-.video .play{position:absolute;left:50%;top:50%;width:76px;height:54px;margin:-27px 0 0 -38px;background:#d40000;border-radius:14px}
-.video .play::after{content:"";position:absolute;left:30px;top:15px;border-style:solid;border-width:12px 0 12px 20px;border-color:transparent transparent transparent #fff}
-.video .cap{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:rgba(0,0,0,.6);color:#fff;font-weight:600}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;color:inherit;text-decoration:none}
 a.card:hover{border-color:var(--accent)}
@@ -36,7 +31,7 @@ footer{margin-top:2.5rem;color:var(--muted);font-size:.9rem}
 <p class="lead">CHE 4061 AI project exploring AI capabilities: in-browser simulators of a hypothetical beef-fat rendering and water reclamation process (separations and process control), built with AI and refined over three versions.</p>
 
 <h2 id="video">Presentation video</h2>
-<a class="video" href="https://youtube.com/live/HKTfhGIf7aw" target="_blank" rel="noopener" aria-label="Play the presentation video on YouTube"><img src="https://img.youtube.com/vi/HKTfhGIf7aw/hqdefault.jpg" alt="Presentation video thumbnail"><span class="play" aria-hidden="true"></span><span class="cap">Play on YouTube</span></a>
+<div class="video"><iframe src="https://www.youtube.com/embed/HKTfhGIf7aw" title="Meat Process Lab presentation" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
 <p>Watch on YouTube: <a href="https://youtube.com/live/HKTfhGIf7aw">https://youtube.com/live/HKTfhGIf7aw</a></p>
 
 <h2 id="demos">Live demos</h2>

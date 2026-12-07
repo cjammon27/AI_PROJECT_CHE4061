@@ -1,1 +1,248 @@
-{"video_id":"HKTfhGIf7aw","status":"pending","segments":[]}
+{
+ "video_id": "sHafhvivjL0",
+ "status": "ready",
+ "language": "English, machine-transcribed with Whisper (small.en) from the original recording",
+ "source": "2026-12-01 22-17-41.mp4",
+ "segments": [
+  {
+   "start": 8.87,
+   "dur": 8.33,
+   "text": "My name is Connor Ammon and I'm doing a project for process dynamics controls."
+  },
+  {
+   "start": 18.79,
+   "dur": 7.75,
+   "text": "So I am on the page 2, specifically defining our Crank-Nicholson equation."
+  },
+  {
+   "start": 27.46,
+   "dur": 4.2,
+   "text": "and how we're going to go about"
+  },
+  {
+   "start": 33.77,
+   "dur": 6.31,
+   "text": "modeling the temperatures at certain points throughout a solid middle bar at"
+  },
+  {
+   "start": 40.61,
+   "dur": 0.61,
+   "text": "um"
+  },
+  {
+   "start": 42.09,
+   "dur": 1.41,
+   "text": "a constant"
+  },
+  {
+   "start": 45.93,
+   "dur": 1.83,
+   "text": "thermal diffusivity"
+  },
+  {
+   "start": 48.42,
+   "dur": 0.39,
+   "text": "uh"
+  },
+  {
+   "start": 50.31,
+   "dur": 0.68,
+   "text": "END"
+  },
+  {
+   "start": 53.29,
+   "dur": 2.53,
+   "text": "along with other assumptions, so..."
+  },
+  {
+   "start": 56.87,
+   "dur": 20.18,
+   "text": "Here we want to go down and look at what's actually making these calculations, and that is the Crank-Nicholson equation. So it's derived from the heat diffusion equation for a uniform linear bar. And this is at the constant thermal diffusivity."
+  },
+  {
+   "start": 78.09,
+   "dur": 0.55,
+   "text": "um"
+  },
+  {
+   "start": 80.07,
+   "dur": 3.01,
+   "text": "This works because of Foyer's Law."
+  },
+  {
+   "start": 83.78,
+   "dur": 2.79,
+   "text": "and our constants."
+  },
+  {
+   "start": 89.32,
+   "dur": 2.28,
+   "text": "thermal heat capacity."
+  },
+  {
+   "start": 92.1,
+   "dur": 2.28,
+   "text": "the density and or"
+  },
+  {
+   "start": 95.27,
+   "dur": 2.28,
+   "text": "k value. So..."
+  },
+  {
+   "start": 98.92,
+   "dur": 0.68,
+   "text": "um"
+  },
+  {
+   "start": 101.22,
+   "dur": 6.02,
+   "text": "This is 1D axial conduction and there's no heat generated."
+  },
+  {
+   "start": 107.91,
+   "dur": 6.6,
+   "text": "So we're going to use explicit differencing and this is going to allow us to guess the next"
+  },
+  {
+   "start": 114.98,
+   "dur": 2.98,
+   "text": "the temperature at the next position based on"
+  },
+  {
+   "start": 118.82,
+   "dur": 5.45,
+   "text": "the temperatures around it at different times."
+  },
+  {
+   "start": 126.25,
+   "dur": 0.9,
+   "text": "So."
+  },
+  {
+   "start": 128.23,
+   "dur": 3.53,
+   "text": "We see that this is able to work because of our von Neumann."
+  },
+  {
+   "start": 132.36,
+   "dur": 0.58,
+   "text": "x"
+  },
+  {
+   "start": 133.48,
+   "dur": 4.36,
+   "text": "explicit stability analysis. R is-- [AUDIO OUT]"
+  },
+  {
+   "start": 139.78,
+   "dur": 1.83,
+   "text": "greater than 0.5."
+  },
+  {
+   "start": 142.21,
+   "dur": 2.25,
+   "text": "It is going to be unstable."
+  },
+  {
+   "start": 144.97,
+   "dur": 0.77,
+   "text": "so"
+  },
+  {
+   "start": 146.6,
+   "dur": 1.25,
+   "text": "We're able to--"
+  },
+  {
+   "start": 148.58,
+   "dur": 0.55,
+   "text": "[static]"
+  },
+  {
+   "start": 152.1,
+   "dur": 1.03,
+   "text": "then"
+  },
+  {
+   "start": 153.89,
+   "dur": 1.0,
+   "text": "rearrange."
+  },
+  {
+   "start": 156.29,
+   "dur": 0.52,
+   "text": "this"
+  },
+  {
+   "start": 159.85,
+   "dur": 1.67,
+   "text": "for all values of R."
+  },
+  {
+   "start": 162.34,
+   "dur": 4.13,
+   "text": "to be okay. So stable does not mean accurate."
+  },
+  {
+   "start": 167.14,
+   "dur": 2.15,
+   "text": "since it's at such a large time steps."
+  },
+  {
+   "start": 170.76,
+   "dur": 1.57,
+   "text": "So using all this."
+  },
+  {
+   "start": 173.19,
+   "dur": 3.11,
+   "text": "We apply it to looking at this."
+  },
+  {
+   "start": 176.93,
+   "dur": 2.76,
+   "text": "model in detail."
+  },
+  {
+   "start": 180.26,
+   "dur": 6.5,
+   "text": "and it will show us the different temperature and pressure, or I mean just temperature."
+  },
+  {
+   "start": 187.69,
+   "dur": 2.34,
+   "text": "at certain points of this metal bar."
+  },
+  {
+   "start": 190.63,
+   "dur": 0.55,
+   "text": "So."
+  },
+  {
+   "start": 193.32,
+   "dur": 3.78,
+   "text": "We see that as we increase the heat over here on the left."
+  },
+  {
+   "start": 197.7,
+   "dur": 4.42,
+   "text": "there's going to be cooler end. So there's going to be a--"
+  },
+  {
+   "start": 203.05,
+   "dur": 0.71,
+   "text": "Gradient."
+  },
+  {
+   "start": 204.52,
+   "dur": 3.3,
+   "text": "of temperatures at certain times throughout that pipe."
+  },
+  {
+   "start": 218.41,
+   "dur": 3.56,
+   "text": "And thank you. This is my presentation."
+  }
+ ]
+}
